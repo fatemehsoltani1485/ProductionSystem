@@ -1,0 +1,135 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ProductionDomain.DTOs.UserDtos.UserUpdateDto
+
+<div class="card mb-5 mb-xl-10">
+
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title fw-bold fs-3">
+            ویرایش کاربر
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="EditUser"
+              method="post"
+              autocomplete="off">
+
+            <input type="text" style="display:none">
+            <input type="password" style="display:none">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-7">
+                    <label asp-for="Name"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="Name"
+                           class="form-control form-control-solid" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-7">
+                    <label asp-for="UserName"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="UserName"
+                           class="form-control form-control-solid"
+                           autocomplete="new-username" />
+
+                    <span asp-validation-for="UserName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-7">
+                    <label asp-for="Password"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="Password"
+                           class="form-control form-control-solid"
+                           autocomplete="new-password"
+                           placeholder="در صورت تغییر رمز وارد کنید" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-7">
+                    <label asp-for="Mobile"
+                           class="form-label fw-semibold"></label>
+
+                    <input asp-for="Mobile"
+                           class="form-control form-control-solid" />
+
+                    <span asp-validation-for="Mobile"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-7">
+                    <label class="form-label fw-semibold">
+                        نقش
+                    </label>
+
+                    <select asp-for="RoleId"
+                            asp-items="ViewBag.Roles"
+                            class="form-select form-select-solid">
+
+                        <option value="">
+                            انتخاب نقش
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="RoleId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-7">
+                    <label class="form-label fw-semibold">
+                        وضعیت
+                    </label>
+
+                    <select asp-for="Iactive"
+                            class="form-select form-select-solid">
+
+                        <option value="true">
+                            فعال
+                        </option>
+
+                        <option value="false">
+                            غیرفعال
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-3">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    ذخیره تغییرات
+                </button>
+
+                <a asp-action="IndexUser"
+                   class="btn btn-light">
+                    بازگشت
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

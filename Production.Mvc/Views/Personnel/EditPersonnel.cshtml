@@ -1,0 +1,145 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Text.Json
+@model ProductionDomain.DTOs.PersonnelDto.PersonnelDto
+
+<div class="card mb-5 mb-xl-8">
+    @* --- هدر کارت ست شده با بقیه صفحات --- *@
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">ویرایش پرسنل</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">در حال ویرایش اطلاعات: @Model.Title</span>
+        </h3>
+        <div class="card-toolbar">
+            <a asp-action="IndexPersonnel" class="btn btn-sm btn-light">
+                <i class="ki-outline ki-arrow-right fs-2"></i> بازگشت به لیست
+            </a>
+        </div>
+    </div>
+
+    <form asp-action="EditPersonnel" method="post" id="personnelForm">
+        <div class="card-body py-5">
+            @* فیلد مخفی برای آی‌دی که نباید دست بخوره *@
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">عنوان</label>
+                <div class="col-md-10">
+                    <input asp-for="Title" class="form-control form-control-solid" />
+                    <span asp-validation-for="Title" class="text-danger fs-7"></span>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">کد</label>
+                <div class="col-md-10">
+                    <input asp-for="Code" class="form-control form-control-solid" />
+                    <span asp-validation-for="Code" class="text-danger fs-7"></span>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">موبایل</label>
+                <div class="col-md-10">
+                    <input asp-for="Mobile" class="form-control form-control-solid" />
+                    <span asp-validation-for="Mobile" class="text-danger fs-7"></span>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">آدرس</label>
+                <div class="col-md-10">
+                    <input asp-for="Address" class="form-control form-control-solid" />
+                    <span asp-validation-for="Address" class="text-danger fs-7"></span>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">استان</label>
+                <div class="col-md-10">
+                    <select asp-for="ProvinceId" id="provinceSelect"
+                            class="form-select form-select-solid"
+                            data-control="select2"
+                            data-placeholder="انتخاب استان"
+                            onchange="loadCities(this.value)">
+
+                        <option value="">-- انتخاب استان --</option>
+                        @foreach (var p in Model.Provinces)
+                        {
+                            <option value="@p.Id" selected="@(p.Id == Model.ProvinceId ? "selected" : null)">@p.Title</option>
+                        }
+                    </select>
+                    <span asp-validation-for="ProvinceId" class="text-danger fs-7"></span>
+                </div>
+            </div>
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">شهر</label>
+                <div class="col-md-10">
+                    <select asp-for="CityId" id="cityDrop"
+                            class="form-select form-select-solid"
+                            data-control="select2"
+                            data-placeholder="انتخاب شهر">
+
+                        <option value="">-- انتخاب شهر --</option>
+                        @if (Model.Cities != null)
+                        {
+                            foreach (var c in Model.Cities)
+                            {
+                                <option value="@c.Id" selected="@(c.Id == Model.CityId ? "selected" : null)">@c.Title</option>
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="CityId" class="text-danger fs-7"></span>
+                </div>
+            </div>
+        </div>
+
+        @* --- فوتر کارت با دکمه ویرایش (رنگ نارنجی/زرد ست شده) --- *@
+        <div class="card-footer d-flex justify-content-end gap-3 py-6 px-9">
+            <button type="button" onclick="window.history.back()" class="btn btn-light btn-active-light-primary">انصراف</button>
+            <button type="submit" class="btn btn-warning">
+                <span class="indicator-label"><i class="ki-outline ki-pencil fs-2"></i> ذخیره تغییرات</span>
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            $('#provinceSelect').select2({ placeholder: "انتخاب استان" });
+            $('#cityDrop').select2({ placeholder: "انتخاب شهر" });
+
+            // برای Edit، اگر استان انتخاب شده، شهرها را مجدد لود نمی‌کنیم چون در سرور لود شده‌اند
+            // اما Select2 را آپدیت نگه می‌داریم
+        });
+
+        function loadCities(provinceId) {
+            const cityDropdown = $('#cityDrop');
+            const defaultOption = '<option value="">-- انتخاب شهر --</option>';
+
+            if (!provinceId) {
+                cityDropdown.html(defaultOption).trigger('change');
+                return;
+            }
+
+            fetch('/Personnel/GetCities?provinceId=' + provinceId)
+                .then(response => response.json())
+                .then(data => {
+                    let options = defaultOption;
+                    data.forEach(city => {
+                        let isSelected = (city.id == @Html.Raw(Json.Serialize(Model.CityId)));
+                        options += `<option value="${city.id}" ${isSelected ? 'selected' : ''}>${city.title}</option>`;
+                    });
+                    cityDropdown.html(options).trigger('change');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+    </script>
+}

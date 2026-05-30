@@ -1,0 +1,113 @@
+﻿@model ProductionDomain.Entities.ProductionReceipt
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Print Label</title>
+
+    <link rel="stylesheet" href="~/assets/css/label.css">
+    <script src="~/assets/js/JsBarcode.all.min.js"></script>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .back-btn {
+            margin-bottom: 15px;
+        }
+
+        @@media print {
+            .back-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ دکمه بازگشت -->
+    <div class="back-btn">
+        <button  class="back-btn " onclick="history.back()">بازگشت</button>
+    </div>
+
+    <div class="container">
+
+        <!-- هدر -->
+        <div class="header">
+
+            <div class="logo"></div>
+
+            <div class="top-bar">
+                MOMTAZ NAKH MANA ISATIS
+            </div>
+
+            <div class="header-box">
+                کالا
+            </div>
+
+            <div class="" style="  border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;">
+                @Model.Product?.Title
+            </div>
+
+        </div>
+
+        <!-- جدول اطلاعات (راست) -->
+        <div class="right">
+            @foreach (var item in Model.Values)
+            {
+                <div class="cell">@item.Parameter?.Title</div>
+                <div class="cell">@item.ParameterValue?.Value</div>
+            }
+        </div>
+
+        <!-- بخش وزن‌ها -->
+        <div class="left">
+            <div class="left-smal">وزن ناخالص</div>
+            <div class="left-big"></div>
+
+            <div class="left-smal">وزن خالص</div>
+            <div class="left-big"></div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+
+            <div class="footer-row">
+                <svg id="barcode" ></svg>
+            </div>
+
+            <div class="footer-row" style ="border-bottom:0px solid #000">
+                شهرک صنعتی یزد بلوار مینا MOMTAZNAKH.ir
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        JsBarcode("#barcode", "@Model.Barcode", {
+            format: "CODE128",
+            lineColor: "#000",
+            width:1,
+            height: 20,
+            displayValue: false,
+            margin: 5
+        });
+
+        window.print();
+    </script>
+
+</body>
+</html>

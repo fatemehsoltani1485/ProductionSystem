@@ -1,0 +1,127 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ProductionDomain.DTOs.ParameterDto.ParameterDto
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">افزودن پارامتر</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">ثبت پارامتر جدید در سیستم</span>
+        </h3>
+
+        <div class="card-toolbar">
+            <a asp-action="IndexParameter" class="btn btn-sm btn-light">
+                <i class="ki-outline ki-arrow-right fs-2"></i>
+                بازگشت به لیست
+            </a>
+        </div>
+
+    </div>
+
+    <form asp-controller="Parameter" asp-action="CreateParameter" method="post">
+
+        <div class="card-body py-5">
+
+            <div class="row mb-5">
+
+                <label class="col-md-2 col-form-label fw-bold fs-6">
+                    عنوان
+                </label>
+
+                <div class="col-md-10">
+                    <input asp-for="Title"
+                           class="form-control form-control-solid"
+                           placeholder="عنوان پارامتر" />
+
+                    <span asp-validation-for="Title" class="text-danger fs-7"></span>
+                </div>
+
+            </div>
+
+            <div class="row mb-5">
+
+                <label class="col-md-2 col-form-label fw-bold fs-6">
+                    کد
+                </label>
+
+                <div class="col-md-10">
+                    <input asp-for="Code"
+                           class="form-control form-control-solid"
+                           placeholder="کد پارامتر" />
+
+                    <span asp-validation-for="Code" class="text-danger fs-7"></span>
+                </div>
+
+            </div>
+
+            <div class="row mb-5">
+
+                <label class="col-md-2 col-form-label fw-bold fs-6">
+                    واحد
+                </label>
+
+                <div class="col-md-10">
+
+                    <select asp-for="UnitId"
+                            class="form-select form-select-solid"
+                            data-control="select2"
+                            data-placeholder="انتخاب واحد">
+
+                        <option value="">-- انتخاب واحد --</option>
+
+                        @if (Model.Units != null)
+                        {
+                            foreach (var u in Model.Units)
+                            {
+                                <option value="@u.Id">@u.Title</option>
+                            }
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="UnitId" class="text-danger fs-7"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-footer d-flex justify-content-end gap-3 py-6 px-9">
+
+            <a asp-action="IndexParameter"
+               class="btn btn-light btn-active-light-primary">
+                لغو
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                <i class="ki-outline ki-check fs-2"></i>
+                ثبت پارامتر
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        $(document).ready(function () {
+
+            $('select[data-control="select2"]').select2({
+                placeholder: "انتخاب واحد"
+            });
+
+        });
+
+    </script>
+
+}

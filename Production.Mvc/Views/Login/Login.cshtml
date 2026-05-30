@@ -1,0 +1,101 @@
+﻿@model ProductionDomain.DTOs.LoginDtos.LoginUpdateDto
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="fa" direction="rtl" dir="rtl" style="direction: rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>سیستم تولید</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="~/assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/style.bundle.rtl.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        body {
+            background-image: url('/assets/media/auth/bg4.jpg');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        [data-bs-theme="dark"] body {
+            background-image: url('/assets/media/auth/bg4-dark.jpg');
+        }
+
+        .login-card {
+            width: 400px;
+        }
+    </style>
+</head>
+
+<body id="kt_body" class="app-blank">
+
+    <div class="bg-body rounded-4 shadow p-10 login-card">
+
+        <div class="text-center mb-10">
+            <h1 class="text-dark fw-bold mb-3">ورود به حساب</h1>
+            <div class="text-gray-600">اطلاعات کاربری خود را وارد کنید</div>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form class="form w-100" asp-action="Login" asp-controller="Login" method="post">
+            @Html.AntiForgeryToken()
+
+            <!-- یوزرنیم -->
+            <div class="fv-row mb-8">
+                <input type="text"
+                       name="UserName"
+                       class="form-control form-control-lg text-center"
+                       placeholder="نام کاربری"
+                       required />
+            </div>
+
+            <!-- پسورد -->
+            <div class="fv-row mb-6">
+                <input type="password"
+                       name="Password"
+                       class="form-control form-control-lg text-center"
+                       placeholder="کلمه عبور"
+                       required />
+            </div>
+
+            <!-- Remember Me -->
+            <div class="d-flex align-items-center justify-content-between mb-8">
+                <label class="form-check form-check-custom form-check-solid">
+                    <input class="form-check-input" type="checkbox" name="RememberMe" checked />
+                    <span class="form-check-label">مرا به خاطر بسپار</span>
+                </label>
+
+            </div>
+
+            <!-- دکمه ورود -->
+            <div class="d-grid mb-10">
+                <button type="submit"
+                        id="kt_sign_in_submit"
+                        class="btn btn-primary py-3">
+                    ورود
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <script src="~/assets/plugins/global/plugins.bundle.js"></script>
+    <script src="~/assets/js/scripts.bundle.js"></script>
+
+</body>
+</html>

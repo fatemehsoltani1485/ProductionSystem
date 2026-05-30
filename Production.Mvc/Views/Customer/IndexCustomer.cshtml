@@ -1,0 +1,215 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Interface
+@using ProductionApplication.Security
+@using ProductionDomain.Enums
+@using ProductionDomain.Utilities
+@model IEnumerable<ProductionDomain.Entities.Customer>
+@inject IPermissionService PermissionService
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <div class="card-title">
+
+            <div class="d-flex align-items-center position-relative my-1">
+
+                <i class="ki-outline ki-magnifier fs-3 position-absolute ms-5"></i>
+
+                <input type="text"
+                       id="searchInput"
+                       class="form-control form-control-solid w-250px ps-13"
+                       placeholder="جستجوی مشتری..." />
+
+            </div>
+
+        </div>
+
+        <div class="card-toolbar">
+            @if (PermissionService.CheckPermission(RoleChecker.CustomersCreate.ToValue(), User.GetUserId()))
+            {
+                <a asp-action="CreateCustomer" class="btn btn-light-primary">
+                    <i class="ki-outline ki-plus fs-2"></i>
+                    افزودن مشتری
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="card-body py-3">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-dismissible bg-light-success border border-success border-dashed d-flex flex-column flex-sm-row p-5 mb-10">
+                <i class="ki-outline ki-check-circle fs-2hx text-success me-4 mb-5 mb-sm-0"></i>
+                <div class="d-flex flex-column pe-0 pe-sm-10 justify-content-center">
+                    <h5 class="mb-1 text-success">موفقیت</h5>
+                    <span>@TempData["Success"]</span>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="table-responsive">
+
+            <table class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3" id="customerTable">
+
+                <thead>
+
+                    <tr class="fw-bold text-muted">
+                        <th>عنوان</th>
+                        <th>کد</th>
+                        <th>موبایل</th>
+                        <th>استان</th>
+                        <th>شهر</th>
+                        <th>آدرس</th>
+                        <th>تاریخ ایجاد</th>
+                        <th class="text-end">عملیات</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Title</td>
+
+                            <td>
+                                @item.Code
+                            </td>
+
+                            <td>
+                                @item.Mobile
+                            </td>
+
+                            <td>
+                                @item.Province?.Title
+                            </td>
+
+                            <td>
+                                @item.City?.Title
+                            </td>
+
+                            <td>
+                                @item.Address
+                            </td>
+
+                            <td>@Html.DisplayFor(modelItem => item.CreatData)</td>
+
+
+                            <td class="text-end">
+
+                                @if (PermissionService.CheckPermission(RoleChecker.CustomersEdit.ToValue(), User.GetUserId()))
+                                {
+                                    <a asp-action="EditCustomer"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+
+                                        <i class="ki-outline ki-pencil fs-2"></i>
+
+                                    </a>
+                                }
+                                @if (PermissionService.CheckPermission(RoleChecker.CustomersDelete.ToValue(), User.GetUserId()))
+                                {
+                                    <button onclick="deleteCustomer(@item.Id)"
+                                            class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm">
+
+                                        <i class="ki-outline ki-trash fs-2"></i>
+
+                                    </button>
+                                }
+
+
+
+
+
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+
+            let value = this.value.toLowerCase();
+
+            let rows = document.querySelectorAll("#customerTable tbody tr");
+
+            rows.forEach(function (row) {
+
+                let text = row.innerText.toLowerCase();
+
+                row.style.display = text.includes(value) ? "" : "none";
+
+            });
+
+        });
+
+
+        function deleteCustomer(id) {
+
+            Swal.fire({
+                title: 'حذف مشتری',
+                text: "آیا مطمئن هستید؟",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'بله حذف شود',
+                cancelButtonText: 'انصراف'
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    fetch('/Customer/DeleteCustomer/' + id, {
+                        method: 'POST'
+                    })
+                    .then(res => res.json())
+                    .then(result => {
+
+                        if (result.success) {
+
+                            Swal.fire(
+                                'حذف شد!',
+                                'مشتری با موفقیت حذف شد',
+                                'success'
+                            ).then(() => location.reload());
+
+                        } else {
+
+                            Swal.fire(
+                                'خطا',
+                                'عملیات انجام نشد',
+                                'error'
+                            );
+
+                        }
+
+                    });
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

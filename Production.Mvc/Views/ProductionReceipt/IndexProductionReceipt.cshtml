@@ -1,0 +1,211 @@
+﻿@using ProductionApplication.Interface
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Security
+@using ProductionDomain.Enums
+@using ProductionDomain.Utilities
+@model List<ProductionDomain.Entities.ProductionReceipt>
+@inject IPermissionService PermissionService
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">لیست رسید تولید</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">مدیریت رسیدهای تولید</span>
+        </h3>
+
+        <div class="card-toolbar d-flex align-items-center gap-3">
+
+            <input type="text"
+                   id="searchReceipt"
+                   class="form-control form-control-solid w-250px"
+                   placeholder="جستجوی رسید..." />
+                   
+            @if (PermissionService.CheckPermission(RoleChecker.ProductionReceiptsCreate.ToValue(), User.GetUserId()))
+            {
+                <a asp-action="CreateProductionReceipt"
+                   class="btn btn-sm btn-light-primary">
+
+                    <i class="ki-outline ki-plus fs-2"></i>
+                    افزودن رسید
+
+                </a>
+            }
+           
+
+        </div>
+
+    </div>
+
+    <div class="card-body py-3">
+
+        <div class="table-responsive">
+
+            <table id="receiptTable" class="table align-middle gs-0 gy-4">
+
+                <thead>
+
+                    <tr class="fw-bold text-muted bg-light">
+
+                        <th class="ps-4 min-w-150px">سفارش</th>
+                        <th class="min-w-150px">کالا</th>
+                        <th class="min-w-250px">پارامترها</th>
+                        <th class="min-w-120px">بارکد</th>
+                        <th class="min-w-120px">تاریخ</th>
+                        <th class="min-w-120px text-end">عملیات</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td class="ps-4 fw-bold text-dark">
+                                @item.Order?.Title
+                            </td>
+
+                            <td>
+                                @item.Product?.Title
+                            </td>
+
+                            <td>
+
+                                @if (item.Values != null && item.Values.Any())
+                                {
+                                    foreach (var val in item.Values)
+                                    {
+                                        <span class="badge badge-light-info me-1">
+                                            @val.ParameterValue?.Parameter?.Title :
+                                            @val.ParameterValue?.Value
+                                        </span>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+
+                            </td>
+
+                            <td>
+                                @item.Barcode
+                            </td>
+
+                            <td>
+                                @item.Date.ToShortDateString()
+                            </td>
+
+                            <td class="text-end">
+                                
+                                @if (PermissionService.CheckPermission(RoleChecker.ProductionReceiptsEdit.ToValue(), User.GetUserId()))
+                                {
+                                    <a asp-action="EditProductionReceipt"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+
+                                        <i class="ki-outline ki-pencil fs-2"></i>
+
+                                    </a>
+                                }
+                             
+                                
+                                @if (PermissionService.CheckPermission(RoleChecker.ProductionReceiptsDelete.ToValue(), User.GetUserId()))
+                                {
+                                    <button type="button"
+                                            onclick="deleteReceipt(@item.Id)"
+                                            class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm me-1">
+
+                                        <i class="ki-outline ki-trash fs-2"></i>
+
+                                    </button>
+                                }
+                               
+
+                                <a asp-action="Print"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-icon btn-bg-light btn-active-color-success btn-sm">
+
+                                    <i class="ki-outline ki-printer fs-2"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("searchReceipt").addEventListener("keyup", function () {
+
+            let filter = this.value.toLowerCase();
+
+            let rows = document.querySelectorAll("#receiptTable tbody tr");
+
+            rows.forEach(function(row){
+
+                let text = row.innerText.toLowerCase();
+
+                if(text.indexOf(filter) > -1)
+                    row.style.display = "";
+                else
+                    row.style.display = "none";
+
+            });
+
+        });
+
+
+        window.deleteReceipt = function(id){
+
+            Swal.fire({
+                title: "مطمئنی؟",
+                text: "این رسید حذف می‌شود!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "بله حذف کن",
+                cancelButtonText: "لغو",
+                customClass: {
+                    confirmButton: "btn btn-danger",
+                    cancelButton: "btn btn-secondary"
+                }
+
+            }).then((result)=>{
+
+                if(result.isConfirmed){
+
+                    fetch('/ProductionReceipt/Delete',{
+                        method:'POST',
+                        headers:{
+                            'Content-Type':'application/x-www-form-urlencoded'
+                        },
+                        body:'id='+id
+                    }).then(()=>location.reload());
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

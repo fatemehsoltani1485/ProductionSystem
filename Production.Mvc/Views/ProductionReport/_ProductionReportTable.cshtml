@@ -1,0 +1,14 @@
+﻿@model List<ProductionDomain.DTOs.ProductionReport.ProductReportDto>
+
+@foreach (var item in Model)
+{
+    <tr data-id="@item.ProductTitle-@item.OrderTitle-@item.ParameterTitle-@item.CreatedDate.Ticks">
+        <td class="rowIndex"></td>
+        <td>@item.ProductTitle</td>
+        <td>@item.OrderTitle</td>
+        <td>@item.ParameterTitle</td>
+        <td>@item.ParameterValue</td>
+        <td>@item.CreatedDate.ToString("yyyy/MM/dd")</td>
+    </tr>
+}
+

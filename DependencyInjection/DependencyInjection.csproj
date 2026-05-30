@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Production.Infra.Data\Production.Infra.Data.csproj" />
+    <ProjectReference Include="..\ProductionApplication\ProductionApplication.csproj" />
+    <ProjectReference Include="..\ProductionDomain\ProductionDomain.csproj" />
+  </ItemGroup>
+
+</Project>

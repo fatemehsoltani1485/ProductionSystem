@@ -1,0 +1,104 @@
+﻿body {
+    margin: 0;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+.container {
+    width: 9cm;
+    height: 12cm;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-rows: 80px auto 60px;
+    border: 1px solid #000;
+  
+}
+
+/* هدر */
+.header {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    grid-template-rows: 40px 40px;
+    border-bottom: 1px solid #000;
+}
+
+/* لوگو */
+.logo {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+/* نوار بالا */
+.top-bar {
+    grid-column: 2 / 4;
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* باکس‌های پایین هدر */
+.header-box {
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header-box2 {
+    border-bottom: 1px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+    /* وزن‌ها */
+    .left {
+        display: grid;
+        grid-template-rows: 35px 1fr 35px 1fr;
+    }
+
+    .left div {
+        border-bottom: 1px solid #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+/* جدول راست (داینامیک ولی همان عرض) */
+.right {
+    display: grid;
+    width: 160px; /* 🔹 همون مقدار قبلی، تغییر نکرد */
+    grid-template-columns: repeat(2,1fr);
+    grid-auto-rows: 1fr; /* 🔹 داینامیک */
+}
+
+.cell {
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* فوتر */
+.footer {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 70px; /* 🔹 فقط بیشتر شده */
+}
+
+.footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    height: 19px;
+}
+
+    .footer-row:first-child {
+        height: 40px; /* برای جا دادن بارکد */
+    }

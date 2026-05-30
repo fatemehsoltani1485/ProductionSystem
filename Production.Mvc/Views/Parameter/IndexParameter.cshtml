@@ -1,0 +1,200 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Interface
+@using ProductionApplication.Security
+@using ProductionDomain.Enums
+@using ProductionDomain.Utilities
+@model List<ProductionDomain.Entities.Parameter>
+@inject IPermissionService PermissionService
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">لیست پارامترها</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">مدیریت پارامترهای سیستم</span>
+        </h3>
+
+        <div class="card-toolbar d-flex align-items-center gap-3">
+
+            <input type="text"
+                   id="searchParameter"
+                   class="form-control form-control-solid w-250px"
+                   placeholder="جستجوی پارامتر..." />
+
+            @if (PermissionService.CheckPermission(RoleChecker.ParametersCreate.ToValue(), User.GetUserId()))
+            {
+                <a asp-action="CreateParameter"
+                   class="btn btn-sm btn-light-primary">
+                    <i class="ki-outline ki-plus fs-2"></i>
+                    افزودن پارامتر
+                </a>
+            }
+           
+
+        </div>
+
+    </div>
+
+    <div class="card-body py-3">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+        @Html.AntiForgeryToken()
+
+        <div class="table-responsive">
+
+            <table id="parameterTable" class="table align-middle gs-0 gy-4">
+
+                <thead>
+                    <tr class="fw-bold text-muted bg-light">
+                        <th class="ps-4 min-w-150px">عنوان</th>
+                        <th class="min-w-120px">کد</th>
+                        <th class="min-w-120px">واحد</th>
+                        <th class="min-w-150px">تاریخ ایجاد</th>
+                        <th class="min-w-150px text-end">عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td class="ps-4 fw-bold text-dark">
+                                @item.Title
+                            </td>
+
+                            <td>
+                                @item.Code
+                            </td>
+
+                            <td>
+                                @item.Unit?.Title
+                            </td>
+
+                            <td>@Html.DisplayFor(modelItem => item.CreatData)</td>
+
+
+                            <td class="text-end">
+
+                                <!-- مشاهده مقادیر -->
+                                <a asp-controller="ParameterValue"
+                                   asp-action="IndexParameterValue"
+                                   asp-route-parameterId="@item.Id"
+                                   class="btn btn-icon btn-bg-light btn-active-color-info btn-sm me-1"
+                                   data-bs-toggle="tooltip"
+                                   title="مقادیر">
+
+                                    <i class="ki-outline ki-eye fs-2"></i>
+
+                                </a>
+
+
+                                <!-- ویرایش -->
+                                @if (PermissionService.CheckPermission(RoleChecker.ParametersEdit.ToValue(), User.GetUserId()))
+                                {
+                                    <a asp-controller="Parameter"
+                                       asp-action="EditParameter"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+
+                                        <i class="ki-outline ki-pencil fs-2"></i>
+
+                                    </a>
+                                }
+                              
+
+                                <!-- حذف -->
+                                @if (PermissionService.CheckPermission(RoleChecker.ParametersDelete.ToValue(), User.GetUserId()))
+                                {
+                                    <button type="button"
+                                            onclick="deleteParam(@item.Id)"
+                                            class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm">
+
+                                        <i class="ki-outline ki-trash fs-2"></i>
+
+                                    </button>
+                                }
+                               
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("searchParameter").addEventListener("keyup", function () {
+
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#parameterTable tbody tr");
+
+            rows.forEach(function(row){
+
+                let text = row.innerText.toLowerCase();
+
+                if(text.indexOf(filter) > -1)
+                    row.style.display = "";
+                else
+                    row.style.display = "none";
+
+            });
+
+        });
+
+
+               window.deleteParam = function (id) {
+            // گرفتن توکن از صفحه
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+            Swal.fire({
+                title: "مطمئنی؟",
+                text: "این پارامتر حذف می‌شود!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "بله حذف کن",
+                cancelButtonText: "لغو",
+                customClass: { confirmButton: "btn btn-danger", cancelButton: "btn btn-secondary" }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch('/Parameter/Delete', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'RequestVerificationToken': token // ارسال توکن برای عبور از فیلتر
+                        },
+                        body: new URLSearchParams({ 'id': id })
+                    })
+                    .then(res => {
+                        if (res.ok) {
+                            location.reload();
+                        } else {
+                            Swal.fire("خطا", "عملیات با شکست مواجه شد", "error");
+                        }
+                    });
+                }
+            });
+        };
+
+
+    </script>
+
+}

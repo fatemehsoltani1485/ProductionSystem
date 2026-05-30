@@ -1,0 +1,11 @@
+﻿@model DateTime?
+@using ProductionApplication.Helper
+
+@if (Model.HasValue)
+{
+    @Model.Value.ToShamsiDate()
+}
+else
+{
+    <span>-</span>
+}

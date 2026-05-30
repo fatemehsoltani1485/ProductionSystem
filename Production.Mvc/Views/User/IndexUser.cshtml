@@ -1,0 +1,166 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Interface
+@using ProductionApplication.Security
+@using ProductionDomain.Enums
+@using ProductionDomain.Utilities
+@model List<ProductionDomain.Entities.User>
+@inject IPermissionService PermissionService
+
+<div class="card mb-5 mb-xl-8">
+
+    <!--begin::Header-->
+    <div class="card-header border-0 pt-5">
+
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">لیست کاربران</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">مدیریت کاربران سیستم</span>
+        </h3>
+
+        <div class="card-toolbar">
+            <input type="text"
+                   id="searchUser"
+                   class="form-control form-control-solid w-250px"
+                   placeholder="جستجوی کاربر..." />
+
+            @if (PermissionService.CheckPermission(RoleChecker.UsersCreate.ToValue(), User.GetUserId()))
+            {
+                <a asp-action="CreateUser"
+                   class="btn btn-sm btn-light-primary">
+                    <i class="ki-outline ki-plus fs-2"></i>
+                    تعریف کاربر
+                </a>
+            }
+           
+        </div>
+
+    </div>
+    <!--end::Header-->
+    <!--begin::Body-->
+    <div class="card-body py-3">
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="table-responsive">
+
+            <table id="userTable" class="table align-middle gs-0 gy-4">
+
+                <!--begin::Table head-->
+                <thead>
+                    <tr class="fw-bold text-muted bg-light">
+                        <th class="ps-4 min-w-150px">نام</th>
+                        <th class="min-w-150px">نام کاربری</th>
+                        <th class="min-w-150px">موبایل</th>
+                        <th class="min-w-150px">نقش</th>
+                        <th class="min-w-120px">وضعیت</th>
+                        <th class="min-w-150px">تاریخ ایجاد</th>
+                        <th class="min-w-150px text-end">عملیات</th>
+                    </tr>
+                </thead>
+                <!--end::Table head-->
+                <!--begin::Table body-->
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td class="ps-4">
+                                <span class="text-dark fw-bold">@item.Name</span>
+                            </td>
+
+                            <td>
+                                <span class="text-muted fw-semibold">@item.UserName</span>
+                            </td>
+
+                            <td>
+                                @item.Mobile
+                            </td>
+
+                            <td>
+                                @item.RoleName?.Title
+                            </td>
+
+                            <td>
+                                @if (item.Iactive)
+                                {
+                                    <span class="badge badge-light-success fs-7 fw-bold">فعال</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-light-danger fs-7 fw-bold">غیرفعال</span>
+                                }
+                            </td>
+
+                            <td>@Html.DisplayFor(modelItem => item.CreatData)</td>
+
+
+                            <td class="text-end">
+                                
+                                @if (PermissionService.CheckPermission(RoleChecker.UsersEdit.ToValue(), User.GetUserId()))
+                                {
+                                    <a asp-controller="User"
+                                       asp-action="EditUser"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
+                                       title="ویرایش">
+                                        <i class="ki-outline ki-pencil fs-2"></i>
+                                    </a>
+                                }
+                               
+                                @if (PermissionService.CheckPermission(RoleChecker.UsersDelete.ToValue(), User.GetUserId()))
+                                {
+                                    <a asp-controller="User"
+                                       asp-action="DeleteUser"
+                                       asp-route-id="@item.Id"
+                                       onclick="return confirm('مطمئنی می‌خوای حذف کنی؟')"
+                                       class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+                                       title="حذف">
+                                        <i class="ki-outline ki-trash fs-2"></i>
+                                    </a>
+                                }
+                              
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+                <!--end::Table body-->
+
+            </table>
+
+        </div>
+
+    </div>
+    <!--end::Body-->
+
+</div>
+
+<script>
+
+document.getElementById("searchUser").addEventListener("keyup", function () {
+
+    let filter = this.value.toLowerCase();
+
+    let rows = document.querySelectorAll("#userTable tbody tr");
+
+    rows.forEach(function(row){
+
+        let text = row.innerText.toLowerCase();
+
+        if(text.indexOf(filter) > -1)
+            row.style.display = "";
+        else
+            row.style.display = "none";
+
+    });
+
+});
+
+</script>

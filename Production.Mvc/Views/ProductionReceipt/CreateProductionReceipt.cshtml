@@ -1,0 +1,174 @@
+﻿@model ProductionDomain.DTOs.ProductionReceiptDto.ProductionReceiptDto
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bold fs-3 mb-1">افزودن رسید تولید</span>
+            <span class="text-muted mt-1 fw-semibold fs-7">ثبت رسید جدید در سیستم</span>
+        </h3>
+
+        <div class="card-toolbar">
+            <a asp-action="IndexProductionReceipt" class="btn btn-sm btn-light">
+                <i class="ki-outline ki-arrow-right fs-2"></i>
+                بازگشت به لیست
+            </a>
+        </div>
+    </div>
+
+    <form method="post" asp-action="CreateProductionReceipt">
+
+        <div class="card-body py-5">
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">سفارش</label>
+
+                <div class="col-md-10">
+                    <select asp-for="OrderId"
+                            class="form-select form-select-solid"
+                            data-control="select2"
+                            onchange="loadProduct(this.value)">
+
+                        <option value="">انتخاب کنید</option>
+
+                        @foreach (var item in Model.Orders)
+                        {
+                            <option value="@item.Id">@item.Title</option>
+                        }
+
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="row mb-5">
+                <label class="col-md-2 col-form-label fw-bold fs-6">کالا</label>
+
+                <div class="col-md-10">
+
+                    <input type="hidden" asp-for="ProductId" id="productId" />
+
+                    <input type="text"
+                           id="productName"
+                           class="form-control form-control-solid"
+                           readonly />
+
+                </div>
+            </div>
+
+
+            <div class="row mb-7">
+                <label class="col-md-2 col-form-label fw-bold fs-6">تاریخ</label>
+
+                <div class="col-md-10">
+                    <input asp-for="Date"
+                           type="date"
+                           class="form-control form-control-solid" />
+                </div>
+            </div>
+
+
+            <div class="separator separator-dashed my-7"></div>
+
+            <h4 class="fw-bold mb-5">پارامترها</h4>
+
+
+            @foreach (var param in Model.Parameters)
+            {
+                <div class="row mb-5">
+
+                    <label class="col-md-2 col-form-label fw-bold fs-6">
+                        @param.Title
+                    </label>
+
+                    <div class="col-md-10">
+
+                        <select name="SelectedValueIds"
+                                class="form-select form-select-solid"
+                                data-control="select2">
+
+                            @foreach (var val in Model.ParameterValues
+                                                    .Where(x => x.ParameterId == param.Id))
+                            {
+                                var selected = Model.SelectedValueIds != null
+                                && Model.SelectedValueIds.Contains(val.Id);
+
+                                if (selected)
+                                {
+                                    <option selected value="@val.Id">@val.Value</option>
+                                }
+                                else
+                                {
+                                    <option value="@val.Id">@val.Value</option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <div class="card-footer d-flex justify-content-end gap-3 py-6 px-9">
+
+            <a asp-action="IndexProductionReceipt"
+               class="btn btn-light btn-active-light-primary">
+                لغو
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="ki-outline ki-check fs-2"></i>
+                ثبت رسید
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function loadProduct(orderId){
+
+            if(!orderId){
+                document.getElementById("productId").value = "";
+                document.getElementById("productName").value = "";
+                return;
+            }
+
+            fetch('/ProductionReceipt/GetProduct?orderId=' + orderId)
+            .then(res => res.json())
+            .then(data => {
+
+                if(data){
+                    document.getElementById("productId").value = data.id;
+                    document.getElementById("productName").value = data.title;
+                }
+
+            })
+            .catch(error => console.log(error));
+
+        }
+
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let orderSelect = document.querySelector('[name="OrderId"]');
+
+            if(orderSelect && orderSelect.value){
+                loadProduct(orderSelect.value);
+            }
+
+        });
+
+    </script>
+
+}

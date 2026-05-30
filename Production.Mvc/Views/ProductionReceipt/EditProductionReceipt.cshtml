@@ -1,0 +1,171 @@
+﻿@model ProductionDomain.DTOs.ProductionReceiptDto.ProductionReceiptDto
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <div class="card-title">
+            <h3 class="fw-bold">رسید تولید</h3>
+        </div>
+
+        <div class="card-toolbar">
+            <a asp-action="IndexProductionReceipt" class="btn btn-sm btn-light">
+                بازگشت
+            </a>
+        </div>
+
+    </div>
+
+    <form method="post">
+
+        <div class="card-body">
+
+            <div class="row mb-7">
+
+                <label class="col-lg-2 col-form-label fw-semibold fs-6">
+                    سفارش
+                </label>
+
+                <div class="col-lg-10">
+
+                    <select asp-for="OrderId"
+                            class="form-select form-select-solid"
+                            onchange="loadProduct(this.value)">
+
+                        @foreach (var item in Model.Orders)
+                        {
+                            <option value="@item.Id">
+                                @item.Title
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="row mb-7">
+
+                <label class="col-lg-2 col-form-label fw-semibold fs-6">
+                    کالا
+                </label>
+
+                <div class="col-lg-10">
+
+                    <input type="hidden"
+                           asp-for="ProductId"
+                           id="productId" />
+
+                    <input type="text"
+                           id="productName"
+                           class="form-control form-control-solid"
+                           readonly />
+
+                </div>
+
+            </div>
+
+
+            <div class="row mb-7">
+
+                <label class="col-lg-2 col-form-label fw-semibold fs-6">
+                    تاریخ
+                </label>
+
+                <div class="col-lg-10">
+
+                    <input asp-for="Date"
+                           type="date"
+                           class="form-control form-control-solid" />
+
+                </div>
+
+            </div>
+
+
+            <div class="separator separator-dashed my-8"></div>
+
+            <h4 class="fw-bold mb-5">
+                پارامتر ها
+            </h4>
+
+
+            @foreach (var param in Model.Parameters)
+            {
+                <div class="row mb-7">
+
+                    <label class="col-lg-2 col-form-label fw-semibold fs-6">
+                        @param.Title
+                    </label>
+
+                    <div class="col-lg-10">
+
+                        <select name="SelectedValueIds"
+                                class="form-select form-select-solid">
+
+                            @foreach (var val in Model.ParameterValues
+                                                    .Where(x => x.ParameterId == param.Id))
+                            {
+                                var selected = Model.SelectedValueIds != null
+                                && Model.SelectedValueIds.Contains(val.Id);
+
+                                if (selected)
+                                {
+                                    <option selected value="@val.Id">
+                                        @val.Value
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@val.Id">
+                                        @val.Value
+                                    </option>
+                                }
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <div class="card-footer d-flex justify-content-end">
+
+            <button class="btn btn-success">
+                ثبت
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function loadProduct(id){
+
+            fetch('/ProductionReceipt/GetProduct?orderId='+id)
+            .then(res=>res.json())
+            .then(data=>{
+
+                document.getElementById("productId").value = data.id;
+
+                document.getElementById("productName").value = data.title;
+
+            });
+
+        }
+
+    </script>
+
+}

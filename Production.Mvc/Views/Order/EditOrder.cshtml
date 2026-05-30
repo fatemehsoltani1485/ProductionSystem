@@ -1,0 +1,107 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ProductionDomain.DTOs.OrderDto.OrderDto
+
+<div class="card mb-5 mb-xl-10">
+
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title fw-bold fs-3">
+            ویرایش سفارش
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="EditOrder" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">عنوان سفارش</label>
+                    <input asp-for="Title"
+                           class="form-control form-control-solid" />
+                </div>
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">کد سفارش</label>
+                    <input asp-for="Code"
+                           class="form-control form-control-solid" />
+                </div>
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">مشتری</label>
+
+                    <select asp-for="CustomerId"
+                            class="form-select form-select-solid">
+
+                        <option value="">انتخاب مشتری</option>
+
+                        @foreach (var c in Model.Customers)
+                        {
+                            <option value="@c.Id">@c.Title</option>
+                        }
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="row">
+
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        کالا
+                    </label>
+
+                    <select asp-for="ProductId"
+                            class="form-select form-select-solid">
+
+                        <option value="">انتخاب کالا</option>
+
+                        @foreach (var p in Model.Products)
+                        {
+                            <option value="@p.Id">@p.Title</option>
+                        }
+
+                    </select>
+
+                </div>
+
+
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        تاریخ تحویل
+                    </label>
+
+                     <input asp-for="DeliveryDateShamsi" 
+                           type="date"
+                           class="form-control form-control-solid" />
+
+                </div>
+
+            </div>
+
+
+            <div class="d-flex justify-content-end gap-3 mt-10">
+
+                <button type="submit" class="btn btn-warning">
+                    ذخیره تغییرات
+                </button>
+
+                <a asp-action="IndexOrder"
+                   class="btn btn-light">
+                    بازگشت
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

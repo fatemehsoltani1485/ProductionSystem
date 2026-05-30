@@ -1,0 +1,123 @@
+﻿@model List<ProductionDomain.DTOs.ProductionReport.ProductReportDto>
+@{
+    Layout = null;
+}
+@{
+    var filter = ViewBag.Filter as ProductionDomain.DTOs.ProductionReport.FilterProductionReportDto;
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>چاپ گزارش تولید</title>
+
+    <style>
+        body {
+            font-family: Tahoma;
+            direction: rtl;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filters {
+            border: 1px solid #000;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            direction: rtl;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        @@media print {
+            button
+
+        {
+            display: none;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h3>گزارش تولید</h3>
+    </div>
+
+    <div class="filters">
+        <div>کالا: @filter?.ProductId</div>
+        <div>سفارش: @filter?.OrderId</div>
+        <div>پارامتر: @filter?.ParameterId</div>
+        <div>از تاریخ: @filter?.FromDate</div>
+        <div>تا تاریخ: @filter?.ToDate</div>
+    </div>
+
+<table>
+    <thead>
+    <tr>
+        <th>ردیف</th>
+        <th>کالا</th>
+        <th>سفارش</th>
+        <th>پارامتر</th>
+        <th>مقدار</th>
+        <th>تاریخ</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @for (int i = 0; i < Model.Count; i++)
+    {
+        var item = Model[i];
+        <tr>
+            <td>@(i + 1)</td>
+            <td>@item.ProductTitle</td>
+            <td>@item.OrderTitle</td>
+            <td>@item.ParameterTitle</td>
+            <td>@item.ParameterValue</td>
+            <td>@item.CreatedDate.ToString("yyyy/MM/dd")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+    <button onclick="goBack()" style="
+    margin-bottom: 15px;
+    padding: 8px 15px;
+    background: #333;
+    color: white;
+    border: none;
+    cursor: pointer;
+">
+        بازگشت
+    </button>
+
+    <script>
+        window.onload = function () {
+            window.print();
+        }
+              function goBack() {
+            window.close();
+        }
+    </script>
+
+</body>
+</html>

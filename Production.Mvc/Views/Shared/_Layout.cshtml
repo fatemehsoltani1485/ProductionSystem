@@ -1,0 +1,1309 @@
+﻿@using System.Security.Claims
+<!DOCTYPE html>
+<html direction="rtl" dir="rtl" >
+<head>
+    <base href="../../" />
+    <title>سیستم تولید</title>
+    <meta charset="utf-8" />
+    <meta name="description" content="The most advanced Bootstrap 5 Admin Theme with 40 unique prebuilt layouts on Themeforest trusted by 100,000 beginners و professionals. Multi-demo, حالت تیره, RTL support و complete React, Angular, Vue, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel versions. Grab your copy now و get life-time updates for free." />
+    <meta name="keywords" content="metronic, bootstrap, bootstrap 5, angular, VueJs, React, Asp.Net Core, Rails, Spring, Blazor, Django, Express.js, Node.js, Flask, Symfony & Laravel starter kits, admin themes, web design, figma, web development, free templates, free admin themes, bootstrap theme, bootstrap template, bootstrap dashboard, bootstrap dak mode, bootstrap button, bootstrap datepicker, bootstrap timepicker, fullcalendar, datatables, flaticon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="مترونیک - پنل ادمین بوت استراپ Template, HTML, VueJS, React, Angular. Laravel, Asp.Net Core, روبی روی ریل, Spring Boot, Blazor, Django, Express.js, Node.js, Flask Admin داشبورد Theme & Template" />
+    @* <meta property="og:url" content="https://keenthemes.com/metronic" /> *@
+    <meta property="og:site_name" content="ساتراس وب | مترونیک" />
+    @* <link rel="canonical" href="Https://preview.keenthemes.com/metronic8" /> *@
+    <link rel="shortcut icon" href="~/assets/media/logos/favicon.ico" />
+    <!--begin::Fonts(mوatory for all pages)-->
+    @* <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" /> *@
+    <!--end::Fonts-->
+    <!--begin::Vendor Stylesheets(used for this page only)-->
+    <link href="~/assets/plugins/custom/datatables/datatables.bundle.css" rel="stylesheet" type="text/css" />
+    <!--end::Vendor Stylesheets-->
+    <!--begin::Global Stylesheets Bundle(mوatory for all pages)-->
+    <link href="~/assets/plugins/global/plugins.bundle.rtl.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/css/style.bundle.rtl.css" rel="stylesheet" type="text/css" />
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+          rel="stylesheet" />
+
+    <!--end::Global Stylesheets Bundle-->
+</head>
+<body>
+<div class="d-flex flex-column flex-root app-root" id="kt_app_root">
+<!--begin::Page-->
+<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
+<!--begin::Header-->
+<div id="kt_app_header" class="app-header">
+<!--begin::Header logo-->
+<div class="app-header-logo d-flex align-items-center ps-lg-10 gap-4 gap-lg-6">
+    <!--begin::کناری toggle-->
+    <button id="kt_app_aside_toggle" class="btn btn-icon bg-gray-300 bg-opacity-75 btn-color-gray-700 btn-active-color-primary rounded-1 w-30px h-30px ms-n3 ms-lg-0">
+        <i class="ki-outline ki-burger-menu-6 fs-3"></i>
+    </button>
+    <!--end::کناری toggle-->
+    <!--begin::Logo image-->
+           
+    <!--end::Logo image-->
+</div>
+<!--end::Header logo-->
+<!--begin::Header wrapper-->
+<div class="app-header-wrapper">
+<div class="app-container container-fluid">
+<!--begin::جستجو-->
+<div class="app-navbar-item d-flex align-items-stretch flex-lg-grow-1 me-1 me-lg-0">
+<!--begin::جستجو-->
+<div id="kt_header_search" class="header-search d-flex align-items-center w-lg-400px" data-kt-search-keypress="true" data-kt-search-min-length="2" data-kt-search-enter="enter" data-kt-search-layout="menu" data-kt-search-responsive="lg" data-kt-menu-trigger="auto" data-kt-menu-permanent="true" data-kt-menu-placement="bottom-end" data-kt-search="true">
+<!--begin::Tablet و mobile search toggle-->
+<div data-kt-search-element="toggle" class="search-toggle-mobile d-flex d-lg-none align-items-center">
+    <div class="d-flex">
+        <i class="ki-outline ki-magnifier fs-1"></i>
+    </div>
+</div>
+<!--end::Tablet و mobile search toggle-->
+<!--begin::Form(use d-none d-lg-block classes for responsive search)-->
+<form data-kt-search-element="form" class="d-none d-lg-block w-100 position-relative mb-5 mb-lg-0" autocomplete="off">
+    <!--begin::Hidden input(Added to disable form autocomplete)-->
+    <input type="hidden">
+    <!--end::Hidden input-->
+    <!--begin::Icon-->
+    <i class="ki-outline ki-magnifier search-icon fs-2 text-gray-500 position-absolute top-50 translate-middle-y ms-5"></i>
+    <!--end::Icon-->
+    <!--begin::Input-->
+    <input type="text" class="search-input form-control form-control rounded-1 ps-13" name="search" value="" placeholder="جستجو..." data-kt-search-element="input">
+    <!--end::Input-->
+    <!--begin::Spinner-->
+    <span class="search-spinner position-absolute top-50 end-0 translate-middle-y lh-0 d-none me-5" data-kt-search-element="spinner">
+        <span class="spinner-border h-15px w-15px align-middle text-gray-400"></span>
+    </span>
+    <!--end::Spinner-->
+    <!--begin::ریست-->
+    <span class="search-reset btn btn-flush btn-active-color-primary position-absolute top-50 end-0 translate-middle-y lh-0 d-none me-4" data-kt-search-element="clear">
+        <i class="ki-outline ki-cross fs-2 fs-lg-1 me-0"></i>
+    </span>
+    <!--end::ریست-->
+</form>
+<!--end::Form-->
+<!--begin::Menu-->
+<div data-kt-search-element="content" class="menu menu-sub menu-sub-dropdown py-7 px-7 overflow-hidden w-300px w-md-350px" data-kt-menu="true">
+<!--begin::Wrapper-->
+<div data-kt-search-element="wrapper">
+<!--begin::اخیرly viewed-->
+<div data-kt-search-element="results" class="d-none">
+<!--begin::آیتمs-->
+<div class="scroll-y mh-200px mh-lg-350px">
+<!--begin::دسته بندی title-->
+<h3 class="fs-5 text-muted m-0 pb-5" data-kt-search-element="category-title">کاربران</h3>
+<!--end::دسته بندی title-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <img src="assets/media/avatars/300-6.jpg" alt="">
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">کارینا کالرک</span>
+        <span class="fs-7 fw-semibold text-muted">مدیریت بازاریابی</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <img src="assets/media/avatars/300-2.jpg" alt="">
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">غلامی</span>
+        <span class="fs-7 fw-semibold text-muted">مهندس نرم افزار</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <img src="assets/media/avatars/300-9.jpg" alt="">
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">حسینی</span>
+        <span class="fs-7 fw-semibold text-muted">طراح یو ای و یوایکس</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <img src="assets/media/avatars/300-14.jpg" alt="">
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">موسوی</span>
+        <span class="fs-7 fw-semibold text-muted">کارگردان هنری</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <img src="assets/media/avatars/300-11.jpg" alt="">
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">بناری</span>
+        <span class="fs-7 fw-semibold text-muted">System مدیریت</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::دسته بندی title-->
+<h3 class="fs-5 text-muted m-0 pt-5 pb-5" data-kt-search-element="category-title">مشتریان</h3>
+<!--end::دسته بندی title-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <img class="w-20px h-20px" src="assets/media/svg/brand-logos/volicity-9.svg" alt="">
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">کمپانی ریبرندینگ</span>
+        <span class="fs-7 fw-semibold text-muted">طراح</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <img class="w-20px h-20px" src="assets/media/svg/brand-logos/tvit.svg" alt="">
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">کمپانی ری برندینگ</span>
+        <span class="fs-7 fw-semibold text-muted">توسعه دهنده وب</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <img class="w-20px h-20px" src="assets/media/svg/misc/infography.svg" alt="">
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">بیزینس آنالیتیکس اپلیکیشن</span>
+        <span class="fs-7 fw-semibold text-muted">مدیریت</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <img class="w-20px h-20px" src="assets/media/svg/brand-logos/leaf.svg" alt="">
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">اکولیف اپلیکیشن لانچ</span>
+        <span class="fs-7 fw-semibold text-muted">بازاریابی</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <img class="w-20px h-20px" src="assets/media/svg/brand-logos/tower.svg" alt="">
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column justify-content-start fw-semibold">
+        <span class="fs-6 fw-semibold">قدرت گروه وب سایت</span>
+        <span class="fs-7 fw-semibold text-muted">گوگل Adwords</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::دسته بندی title-->
+<h3 class="fs-5 text-muted m-0 pt-5 pb-5" data-kt-search-element="category-title">پروژه ها</h3>
+<!--end::دسته بندی title-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <i class="ki-outline ki-notepad fs-2 text-primary"></i>
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column">
+        <span class="fs-6 fw-semibold">پروژه توسط ساتراس وب</span>
+        <span class="fs-7 fw-semibold text-muted">#45670</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <i class="ki-outline ki-frame fs-2 text-primary"></i>
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column">
+        <span class="fs-6 fw-semibold">اپلیکیشن فونیکس</span>
+        <span class="fs-7 fw-semibold text-muted">#45690</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <i class="ki-outline ki-message-text-2 fs-2 text-primary"></i>
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column">
+        <span class="fs-6 fw-semibold">دارایی، مالیه، سرمایه گذاری</span>
+        <span class="fs-7 fw-semibold text-muted">#21090</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+<!--begin::آیتم-->
+<a href="#" class="d-flex text-dark text-hover-primary align-items-center mb-5">
+    <!--begin::Symbol-->
+    <div class="symbol symbol-40px me-4">
+        <span class="symbol-label bg-light">
+            <i class="ki-outline ki-profile-circle fs-2 text-primary"></i>
+        </span>
+    </div>
+    <!--end::Symbol-->
+    <!--begin::Title-->
+    <div class="d-flex flex-column">
+        <span class="fs-6 fw-semibold">داشبورد انالیتیکس</span>
+        <span class="fs-7 fw-semibold text-muted">#34560</span>
+    </div>
+    <!--end::Title-->
+</a>
+<!--end::آیتم-->
+</div>
+<!--end::آیتمs-->
+</div>
+<!--end::اخیرly viewed-->
+<!--begin::اخیرly viewed-->
+<div class="" data-kt-search-element="main">
+    <!--begin::Heading-->
+    <div class="d-flex flex-stack fw-semibold mb-4">
+        <!--begin::Tags-->
+        <span class="text-muted fs-6 me-2">نتایج اخیر:</span>
+        <!--end::Tags-->
+        <!--begin::Toolbar-->
+        <div class="d-flex" data-kt-search-element="toolbar">
+            <!--begin::اولویت ها toggle-->
+            <div data-kt-search-element="preferences-show" class="btn btn-icon w-20px btn-sm btn-active-color-primary me-2 data-bs-toggle=" title="نمایش تنظیمات جستجو">
+                <i class="ki-outline ki-setting-2 fs-2"></i>
+            </div>
+            <!--end::اولویت ها toggle-->
+            <!--begin::پیشرفته search toggle-->
+            <div data-kt-search-element="advanced-options-form-show" class="btn btn-icon w-20px btn-sm btn-active-color-primary me-n1" data-bs-toggle="tooltip" aria-label="تنظیمات بیشتر" data-bs-original-title="تنظیمات بیشتر" data-kt-initialized="1">
+                <i class="ki-outline ki-down fs-2"></i>
+            </div>
+            <!--end::پیشرفته search toggle-->
+        </div>
+        <!--end::Toolbar-->
+    </div>
+    <!--end::Heading-->
+    <!--begin::آیتمs-->
+    <div class="scroll-y mh-200px mh-lg-325px">
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-laptop fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">ساتراس وب</a>
+                <span class="fs-7 text-muted fw-semibold">#45789</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-chart-simple fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"ملاقات پروژه ها</a>
+                <span class="fs-7 text-muted fw-semibold">#84050</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-chart fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">مانیتورینگ  اپلیکیشن لانچ</a>
+                <span class="fs-7 text-muted fw-semibold">#84250</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-chart-line-down fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">سوالات متداول</a>
+                <span class="fs-7 text-muted fw-semibold">#67945</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-sms fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"اپلیکیشن کیت پرو</a>
+                <span class="fs-7 text-muted fw-semibold">#84250</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-bank fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">اپلیکیشن فونیکس</a>
+                <span class="fs-7 text-muted fw-semibold">#45690</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+        <!--begin::آیتم-->
+        <div class="d-flex align-items-center mb-5">
+            <!--begin::Symbol-->
+            <div class="symbol symbol-40px me-4">
+                <span class="symbol-label bg-light">
+                    <i class="ki-outline ki-chart-line-down fs-2 text-primary"></i>
+                </span>
+            </div>
+            <!--end::Symbol-->
+            <!--begin::Title-->
+            <div class="d-flex flex-column">
+                <a href="#" class="fs-6 text-gray-800 text-hover-primary fw-semibold">"صفحه فرود طراح" لانچ</a>
+                <span class="fs-7 text-muted fw-semibold">#24005</span>
+            </div>
+            <!--end::Title-->
+        </div>
+        <!--end::آیتم-->
+    </div>
+    <!--end::آیتمs-->
+</div>
+<!--end::اخیرly viewed-->
+<!--begin::Empty-->
+<div data-kt-search-element="empty" class="text-center d-none">
+    <!--begin::Icon-->
+    <div class="pt-10 pb-10">
+        <i class="ki-outline ki-search-list fs-4x opacity-50"></i>
+    </div>
+    <!--end::Icon-->
+    <!--begin::Message-->
+    <div class="pb-15 fw-semibold">
+        <h3 class="text-gray-600 fs-5 mb-2">نتیجه اییافت نشد</h3>
+        <div class="text-muted fs-7">لطفاً با یک پرسش دیگر دوباره امتحان کنید</div>
+    </div>
+    <!--end::Message-->
+</div>
+<!--end::Empty-->
+</div>
+<!--end::Wrapper-->
+<!--begin::اولویت ها-->
+<form data-kt-search-element="advanced-options-form" class="pt-1 d-none">
+    <!--begin::Heading-->
+    <h3 class="fw-semibold text-dark mb-7">پیشرفته جستجو</h3>
+    <!--end::Heading-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <input type="text" class="form-control form-control-sm form-control-solid" placeholder="حاوی کلمه است" name="query">
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <!--begin::رادیو group-->
+        <div class="nav-group nav-group-fluid">
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="type" value="has" checked="checked">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary">همه</span>
+            </label>
+            <!--end::Option-->
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="type" value="users">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">کاربران</span>
+            </label>
+            <!--end::Option-->
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="type" value="orders">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">سفارشات</span>
+            </label>
+            <!--end::Option-->
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="type" value="projects">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">پروژه ها</span>
+            </label>
+            <!--end::Option-->
+        </div>
+        <!--end::رادیو group-->
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <input type="text" name="assignedto" class="form-control form-control-sm form-control-solid" placeholder="اختصاص دادن" value="">
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <input type="text" name="collaborators" class="form-control form-control-sm form-control-solid" placeholder="همکاران" value="">
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <!--begin::رادیو group-->
+        <div class="nav-group nav-group-fluid">
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="attachment" value="has" checked="checked">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary">ضمیمه دار</span>
+            </label>
+            <!--end::Option-->
+            <!--begin::Option-->
+            <label>
+                <input type="radio" class="btn-check" name="attachment" value="any">
+                <span class="btn btn-sm btn-color-muted btn-active btn-active-primary px-4">هیچ</span>
+            </label>
+            <!--end::Option-->
+        </div>
+        <!--end::رادیو group-->
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="mb-5">
+        <select name="timezone" aria-label="انتخاب زمان محلی" data-control="select2" data-placeholder="date_period" class="form-select form-select-sm form-select-solid select2-hidden-accessible" data-select2-id="select2-data-1-6fu4" tabindex="-1" aria-hidden="true" data-kt-initialized="1">
+            <option value="next" data-select2-id="select2-data-3-jfz2">بعدی</option>
+            <option value="last">قبلی</option>
+            <option value="between">بین</option>
+            <option value="on">روشن</option>
+        </select><span class="select2 select2-container select2-container--bootstrap5" dir="rtl" data-select2-id="select2-data-2-2829" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single form-select form-select-sm form-select-solid" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-timezone-d7-container" aria-controls="select2-timezone-d7-container"><span class="select2-selection__rendered" id="select2-timezone-d7-container" role="textbox" aria-readonly="true" title="بعدی">بعدی</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="row mb-8">
+        <!--begin::Col-->
+        <div class="col-6">
+            <input type="number" name="date_number" class="form-control form-control-sm form-control-solid" placeholder="طول" value="">
+        </div>
+        <!--end::Col-->
+        <!--begin::Col-->
+        <div class="col-6">
+            <select name="date_typer" aria-label="انتخاب زمان محلی" data-control="select2" data-placeholder="Period" class="form-select form-select-sm form-select-solid select2-hidden-accessible" data-select2-id="select2-data-4-2pei" tabindex="-1" aria-hidden="true" data-kt-initialized="1">
+                <option value="days" data-select2-id="select2-data-6-u0m6">روزها</option>
+                <option value="weeks">هفته ها</option>
+                <option value="months">ماه ها</option>
+                <option value="years">سال ها</option>
+            </select><span class="select2 select2-container select2-container--bootstrap5" dir="rtl" data-select2-id="select2-data-5-44es" style="width: 100%;"><span class="selection"><span class="select2-selection select2-selection--single form-select form-select-sm form-select-solid" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-date_typer-2u-container" aria-controls="select2-date_typer-2u-container"><span class="select2-selection__rendered" id="select2-date_typer-2u-container" role="textbox" aria-readonly="true" title="روزها">روزها</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+        </div>
+        <!--end::Col-->
+    </div>
+    <!--end::Input group-->
+    <!--begin::Actions-->
+    <div class="d-flex justify-content-end">
+        <button type="reset" class="btn btn-sm btn-light fw-bold btn-active-light-primary me-2" data-kt-search-element="advanced-options-form-cancel">انصراف</button>
+        <a href="../../demo49/dist/pages/search/horizontal.html" class="btn btn-sm fw-bold btn-primary" data-kt-search-element="advanced-options-form-search">جستجو</a>
+    </div>
+    <!--end::Actions-->
+</form>
+<!--end::اولویت ها-->
+<!--begin::اولویت ها-->
+<form data-kt-search-element="preferences" class="pt-1 d-none">
+    <!--begin::Heading-->
+    <h3 class="fw-semibold text-dark mb-7">جستجو پرفرمنس</h3>
+    <!--end::Heading-->
+    <!--begin::Input group-->
+    <div class="pb-4 border-bottom">
+        <label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack">
+            <span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">پروژه ها</span>
+            <input class="form-check-input" type="checkbox" value="1" checked="checked">
+        </label>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="py-4 border-bottom">
+        <label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack">
+            <span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">اهداف</span>
+            <input class="form-check-input" type="checkbox" value="1" checked="checked">
+        </label>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="py-4 border-bottom">
+        <label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack">
+            <span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">برنامه بازاریابی</span>
+            <input class="form-check-input" type="checkbox" value="1">
+        </label>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="py-4 border-bottom">
+        <label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack">
+            <span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">مراجعات</span>
+            <input class="form-check-input" type="checkbox" value="1" checked="checked">
+        </label>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Input group-->
+    <div class="py-4 border-bottom">
+        <label class="form-check form-switch form-switch-sm form-check-custom form-check-solid flex-stack">
+            <span class="form-check-label text-gray-700 fs-6 fw-semibold ms-0 me-2">کاربران</span>
+            <input class="form-check-input" type="checkbox" value="1">
+        </label>
+    </div>
+    <!--end::Input group-->
+    <!--begin::Actions-->
+    <div class="d-flex justify-content-end pt-7">
+        <button type="reset" class="btn btn-sm btn-light fw-bold btn-active-light-primary me-2" data-kt-search-element="preferences-dismiss">انصراف</button>
+        <button type="submit" class="btn btn-sm fw-bold btn-primary">ذخیره تغییرات</button>
+    </div>
+    <!--end::Actions-->
+</form>
+<!--end::اولویت ها-->
+</div>
+<!--end::Menu-->
+</div>
+<!--end::جستجو-->
+</div>
+<!--end::جستجو-->
+<!--begin::Navbar-->
+<div class="app-navbar flex-shrink-0">
+        
+       
+    <!--end::اعلان ها-->
+    <!--begin::من apps links-->
+       
+    <!--end::من apps links-->
+    <!--begin::کاربر menu-->
+    <div class="app-navbar-item ms-1 ms-lg-3 me-2 me-lg-6" id="kt_header_user_menu_toggle">
+        <!--begin::Menu wrapper-->
+        <div class="cursor-pointer symbol symbol-35px symbol-md-40px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
+            <img class="symbol symbol-circle symbol-35px symbol-md-40px" src="assets/media/avatars/300-1.jpg" alt="user">
+        </div>
+        <!--begin::کاربر account menu-->
+        <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true" style="">
+            <!--begin::Menu item-->
+            <div class="menu-item px-3">
+                <div class="menu-content d-flex align-items-center px-3">
+                    <!--begin::Avatar-->
+                    <div class="symbol symbol-50px me-5">
+                        <img alt="Logo" src="assets/media/avatars/300-1.jpg">
+                    </div>
+                    <!--end::Avatar-->
+                    <!--begin::کاربرname-->
+                    <div class="d-flex flex-column">
+
+                        <div class="fw-bold d-flex align-items-center fs-5">
+
+                            @User.FindFirst("FullName")?.Value
+
+                            <span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">
+                                
+                            </span>
+
+                        </div>
+
+                        <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">
+
+                            @User.Identity.Name
+
+                        </a>
+
+                    </div>
+                    <!--end::کاربرname-->
+                </div>
+            </div>
+            <!--end::Menu item-->
+            <!--begin::Menu separator-->
+            <div class="separator my-2"></div>
+            <!--end::Menu separator-->
+            <!--begin::Menu item-->
+									
+            <!--begin::Menu item-->
+            <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
+                <a href="#" class="menu-link px-5">
+                    <span class="menu-title position-relative">
+                        Mode
+                        <span class="ms-5 position-absolute translate-middle-y top-50 end-0">
+                            <i class="ki-outline ki-night-day theme-light-show fs-2"></i>
+                            <i class="ki-outline ki-moon theme-dark-show fs-2"></i>
+                        </span>
+                    </span>
+                </a>
+                <!--begin::Menu-->
+                <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-gray-500 menu-active-bg menu-state-color fw-semibold py-4 fs-base w-150px" data-kt-menu="true" data-kt-element="theme-mode-menu">
+                    <!--begin::Menu item-->
+                    <div class="menu-item px-3 my-0">
+                        <a href="#" class="menu-link px-3 py-2 active" data-kt-element="mode" data-kt-value="light">
+                            <span class="menu-icon" data-kt-element="icon">
+                                <i class="ki-outline ki-night-day fs-2"></i>
+                            </span>
+                            <span class="menu-title">روشن</span>
+                        </a>
+                    </div>
+                    <!--end::Menu item-->
+                    <!--begin::Menu item-->
+                    <div class="menu-item px-3 my-0">
+                        <a href="#" class="menu-link px-3 py-2" data-kt-element="mode" data-kt-value="dark">
+                            <span class="menu-icon" data-kt-element="icon">
+                                <i class="ki-outline ki-moon fs-2"></i>
+                            </span>
+                            <span class="menu-title">تیره</span>
+                        </a>
+                    </div>
+                    <!--end::Menu item-->
+											
+                </div>
+                <!--end::Menu-->
+            </div>
+            <!--end::Menu item-->
+            <!--begin::Menu item-->
+            <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
+                <a href="#" class="menu-link px-5">
+                    <span class="menu-title position-relative">
+                        پروف من
+                        <span class="ms-5 position-absolute translate-middle-y top-50 end-0">
+                               
+                        </span>
+                    </span>
+                </a>
+                <!--begin::Menu-->
+                <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-title-gray-700 menu-icon-gray-500 menu-active-bg menu-state-color fw-semibold py-4 fs-base w-150px" data-kt-menu="true" data-kt-element="theme-mode-menu">
+                    <!--begin::Menu item-->
+                    <div class="menu-item px-3 my-0">
+                        <a asp-controller="User" asp-action="ChangePassword"  class="menu-link px-3 py-2 " data-kt-element="پروف من" data-kt-value="light">
+                            <span class="menu-icon" data-kt-element="icon">
+                                   
+                            </span>
+                            <span class="menu-title">تغییر رمز</span>
+                        </a>
+                    </div>
+                    <!--end::Menu item-->
+                    <!--begin::Menu item-->
+                       
+                    <!--end::Menu item-->
+											
+                </div>
+                <!--end::Menu-->
+            </div>
+               
+            <!--end::Menu item-->
+									
+									
+            <!--begin::Menu item-->
+            <div class="menu-item px-5">
+                <a asp-controller="Login" asp-action="Logout" class="menu-link px-5">خروج</a>
+            </div>
+            <!--end::Menu item-->
+        </div>
+        <!--end::کاربر account menu-->
+        <!--end::Menu wrapper-->
+    </div>
+    <!--end::کاربر menu-->
+      
+    <div class="app-navbar-item ms-1 ms-lg-3 me-n4 d-flex d-lg-none">
+        <!--begin::Sidebar toggle-->
+        <button id="kt_app_sidebar_mobile_toggle" class="btn btn-icon w-35px h-35px w-md-40px h-md-40px">
+            <i class="ki-outline ki-burger-menu-2 fs-2"></i>
+        </button>
+        <!--end::Sidebar toggle-->
+    </div>
+</div>
+<!--end::Navbar-->
+</div>
+</div>
+</div>
+<!--end::Header-->
+         
+         
+
+<!--begin::Wrapper-->
+<div class="app-wrapper d-flex" id="kt_app_wrapper">
+
+<!--begin::Sidebar LEFT-->
+<div id="kt_app_sidebar"
+     class="app-sidebar flex-column"
+     data-kt-drawer="true"
+     data-kt-drawer-name="app-sidebar"
+     data-kt-drawer-activate="{default: true, lg: false}"
+     data-kt-drawer-overlay="true"
+     data-kt-drawer-width="250px"
+     data-kt-drawer-direction="start"
+     data-kt-drawer-toggle="#kt_app_sidebar_mobile_toggle">
+
+    <div id="kt_app_sidebar_wrapper"
+         class="app-sidebar-wrapper hover-scroll-y my-2"
+         data-kt-scroll="true"
+         data-kt-scroll-activate="true"
+         data-kt-scroll-height="auto"
+         data-kt-scroll-offset="5px">
+
+        <div id="kt_app_sidebar_menu"
+             class="menu menu-sub-indention menu-rounded menu-column fw-semibold fs-6 py-4 py-lg-6 px-2 px-lg-6"
+             data-kt-menu="true">
+
+            <!-- خانه -->
+            <div class="menu-item">
+                <div class="menu-content">
+                    <span class="menu-section fs-5 fw-bolder ps-1 py-1">
+                        خانه
+                    </span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <a class="menu-link" asp-controller="Home" asp-action="Index">
+                    <span class="menu-bullet">
+                        <span class="bullet bullet-dot"></span>
+                    </span>
+                    <span class="menu-title">داشبورد</span>
+                </a>
+            </div>
+
+            <!-- زیر منو داینامیک -->
+            <div id="sidebar-submenu" style="display:none;">
+
+                <div class="menu-item mt-5">
+                    <div class="menu-content">
+                        <span id="sidebar-submenu-title"
+                              class="menu-section fs-5 fw-bolder ps-1 py-1">
+                        </span>
+                    </div>
+                </div>
+
+                <div id="sidebar-submenu-items"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!--end::Sidebar LEFT-->
+<!--begin::Main-->
+<div class="app-main flex-column flex-row-fluid w-100" id="kt_app_main">
+    <div class="d-flex flex-column flex-column-fluid m-5">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+</div>
+<!--end::Main-->
+<!--begin::Aside RIGHT-->
+<div id="kt_app_aside"
+     class="app-aside flex-column drawer drawer-start"
+     data-kt-drawer="true"
+     data-kt-drawer-name="app-aside"
+     data-kt-drawer-activate="true"
+     data-kt-drawer-overlay="true"
+     data-kt-drawer-width="250px"
+     data-kt-drawer-direction="start"
+     data-kt-drawer-toggle="#kt_app_aside_toggle">
+
+<div id="kt_app_aside_wrapper"
+     class="app-aside-wrapper hover-scroll-y my-4"
+     data-kt-scroll="true"
+     data-kt-scroll-activate="true"
+     data-kt-scroll-height="auto"
+     data-kt-scroll-offset="5px">
+
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    bool isBaseInfo =
+        currentController == "User" ||
+        currentController == "Role" ||
+        currentController == "Unit" ||
+        currentController == "Personnel" ||
+        currentController == "Customer" ||
+        currentController == "Parameter" ||
+        currentController == "Product";
+
+    bool isProduction =
+        currentController == "Order" ||
+        currentController == "ProductionReceipt" ||
+        currentController == "ProductionReport";
+}
+
+<div id="mainSidebar"
+     class="menu menu-sub-indention menu-rounded menu-column fw-semibold fs-6 px-2"
+     data-kt-menu="true">
+
+<!-- اطلاعات پایه -->
+<div data-kt-menu-trigger="click"
+     class="menu-item menu-accordion @(isBaseInfo ? "here show" : "")">
+
+    <span class="menu-link section-btn"
+          data-section="base">
+
+        <span class="menu-icon">
+            <i class="ki-outline ki-element-11 fs-2"></i>
+        </span>
+
+        <span class="menu-title">
+            بخش اطلاعات پایه
+        </span>
+
+        <span class="menu-arrow"></span>
+    </span>
+
+    <div class="menu-sub menu-sub-accordion">
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "User" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="User"
+               asp-action="IndexUser">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    کاربر
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Role" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Role"
+               asp-action="Index">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    سطح دسترسی
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Unit" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Unit"
+               asp-action="IndexUnit">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    واحد
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Personnel" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Personnel"
+               asp-action="IndexPersonnel">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    پرسنل
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Customer" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Customer"
+               asp-action="IndexCustomer">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    مشتری
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Parameter" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Parameter"
+               asp-action="IndexParameter">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    پارامتر
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Product" ? "active" : "") submenu-link"
+               data-section="base"
+               asp-controller="Product"
+               asp-action="IndexProduct">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    کالا
+                </span>
+
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<div class="menu-item pt-5"></div>
+
+<!-- تولید -->
+<div data-kt-menu-trigger="click"
+     class="menu-item menu-accordion @(isProduction ? "here show" : "")">
+
+    <span class="menu-link section-btn"
+          data-section="production">
+
+        <span class="menu-icon">
+            <i class="ki-outline ki-address-book fs-2"></i>
+        </span>
+
+        <span class="menu-title">
+            بخش تولید
+        </span>
+
+        <span class="menu-arrow"></span>
+    </span>
+
+    <div class="menu-sub menu-sub-accordion">
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "Order" ? "active" : "") submenu-link"
+               data-section="production"
+               asp-controller="Order"
+               asp-action="IndexOrder">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    سفارش
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "ProductionReceipt" ? "active" : "") submenu-link"
+               data-section="production"
+               asp-controller="ProductionReceipt"
+               asp-action="IndexProductionReceipt">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    رسید تولید
+                </span>
+
+            </a>
+        </div>
+
+        <div class="menu-item">
+            <a class="menu-link @(currentController == "ProductionReport" ? "active" : "") submenu-link"
+               data-section="production"
+               asp-controller="ProductionReport"
+               asp-action="Index">
+
+                <span class="menu-bullet">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+
+                <span class="menu-title">
+                    گزارش تولید
+                </span>
+
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+</div>
+</div>
+<!--end::Aside RIGHT-->
+
+</div>
+<!--end::Wrapper-->
+
+<footer class="border-top footer text-muted">
+    <div class="container"></div>
+</footer>
+
+<script src="~/assets/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/assets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/assets/js/site.js" asp-append-version="true"></script>
+            
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.5/xlsx.full.min.js"></script>
+
+<script>var hostUrl = "assets/";</script>
+
+<script src="assets/plugins/global/plugins.bundle.js"></script>
+<script src="assets/js/scripts.bundle.js"></script>
+
+<script src="assets/plugins/custom/fullcalendar/fullcalendar.bundle.js"></script>
+<script src="assets/plugins/custom/datatables/datatables.bundle.js"></script>
+
+<script src="assets/js/widgets.bundle.js"></script>
+<script src="assets/js/custom/widgets.js"></script>
+<script src="assets/js/custom/apps/chat/chat.js"></script>
+<script src="assets/js/custom/utilities/modals/upgrade-plan.js"></script>
+<script src="assets/js/custom/utilities/modals/users-search.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>"+
+"
+
+
+            <script>
+
+                var submenus = {
+
+                    base: {
+                        title: 'بخش اطلاعات پایه',
+                        items: [
+
+                            { title: 'کاربر', url: '/User/IndexUser' },
+                            { title: 'سطح دسترسی', url: '/Role/Index' },
+                            { title: 'واحد', url: '/Unit/IndexUnit' },
+                            { title: 'پرسنل', url: '/Personnel/IndexPersonnel' },
+                            { title: 'مشتری', url: '/Customer/IndexCustomer' },
+                            { title: 'پارامتر', url: '/Parameter/IndexParameter' },
+                            { title: 'کالا', url: '/Product/IndexProduct' }
+
+                        ]
+                    },
+
+                    production: {
+                        title: 'بخش تولید',
+                        items: [
+
+                            { title: 'سفارش', url: '/Order/IndexOrder' },
+                            { title: 'رسید تولید', url: '/ProductionReceipt/IndexProductionReceipt' },
+                            { title: 'گزارش تولید', url: '/ProductionReport/Index' }
+
+                        ]
+                    }
+
+                };
+
+                function showSubmenu(section) {
+
+                    var data = submenus[section];
+
+                    if (!data)
+                        return;
+                       
+                    $("#sidebar-submenu-title").text(data.title);
+
+                    var html = '';
+
+                    data.items.forEach(function (item) {
+
+                        var activeClass =
+                            window.location.pathname.toLowerCase() === item.url.toLowerCase()
+                                ? 'active'
+                                : '';
+
+                        html += `
+                            <div class="menu-item">
+                                <a class="menu-link ${activeClass}"
+                                   href="${item.url}">
+                                    <span class="menu-bullet">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+
+                                    <span class="menu-title">
+                                        ${item.title}
+                                    </span>
+                                </a>
+                            </div>
+                        `;
+                    });
+
+                    $("#sidebar-submenu-items").html(html);
+
+                    $("#sidebar-submenu").fadeIn(150);
+
+                    localStorage.setItem("activeSection", section);
+                }
+
+                               $(document).ready(function () {
+
+                    var currentPath = window.location.pathname.toLowerCase();
+
+                    if (currentPath.includes('/order') ||
+                        currentPath.includes('/productionreceipt') ||
+                        currentPath.includes('/productionreport')) {
+
+                        showSubmenu("production");
+                        return;
+                    }
+
+                    if (currentPath.includes('/user') ||
+                        currentPath.includes('/role') ||
+                        currentPath.includes('/unit') ||
+                        currentPath.includes('/personnel') ||
+                        currentPath.includes('/customer') ||
+                        currentPath.includes('/parameter') ||
+                        currentPath.includes('/product')) {
+
+                        showSubmenu("base");
+                        return;
+                    }
+
+                    var savedSection = localStorage.getItem("activeSection");
+
+                    if (savedSection) {
+                        showSubmenu(savedSection);
+                    }
+
+                    $(".section-btn").on("click", function () {
+
+                        var section = $(this).data("section");
+                        showSubmenu(section);
+
+                    });
+
+                });
+
+            </script>
+@await RenderSectionAsync("Scripts", required: false)
+</div>
+</div>
+
+</body>
+
+</html>

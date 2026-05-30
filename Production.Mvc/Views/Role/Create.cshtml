@@ -1,0 +1,166 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Interface
+@model ProductionDomain.DTOs.RoleDtos.CreateRoleDto
+@inject IRoleService RoleService
+
+@{
+    ViewBag.Title = "ثبت سطح دسترسی";
+    var permissions = await RoleService.GetPermissions();
+}
+
+<form asp-action="Create" method="post">
+    
+    <input type="hidden" asp-for="PermissionIdsJson"/>
+    <div class="card">
+        <div class="card-body">
+
+            <h4>ثبت نقش و دسترسی‌ها</h4>
+
+            <!-- Role Name -->
+            <div class="form-floating mb-4">
+                <input asp-for="RoleTitle" class="form-control" />
+                <label asp-for="RoleTitle"></label>
+            </div>
+
+            <!-- Select All -->
+            <div class="mb-3">
+                <input type="checkbox" id="selectAll" />
+                <label>انتخاب همه</label>
+            </div>
+
+            <!-- TREE -->
+            <ul class="permission-tree">
+
+                @foreach (var parent in permissions.Where(x => x.ParentId == null))
+                {
+                    <li>
+
+                        <div class="node">
+                            <span class="toggle">▶</span>
+                            <input type="checkbox" class="perm" name="SelectedPermission" value="@parent.Id" />
+                            <span>@parent.Title</span>
+                        </div>
+
+                        <ul class="children">
+
+                            @foreach (var child in permissions.Where(x => x.ParentId == parent.Id))
+                            {
+                                <li>
+
+                                    <div class="node">
+                                        <span class="toggle">▶</span>
+                                        <input type="checkbox" class="perm" name="SelectedPermission" value="@child.Id" />
+                                        <span>@child.Title</span>
+                                    </div>
+
+                                    <ul class="children">
+
+                                        @foreach (var sub in permissions.Where(x => x.ParentId == child.Id))
+                                        {
+                                            <li>
+
+                                                <div class="node">
+                                                    <input type="checkbox" class="perm" name="SelectedPermission" value="@sub.Id" />
+                                                    <span>@sub.Title</span>
+                                                </div>
+
+                                                <ul class="children">
+
+                                                    @foreach (var sub2 in permissions.Where(x => x.ParentId == sub.Id))
+                                                    {
+                                                        <li>
+                                                            <div class="node">
+                                                                <input type="checkbox" class="perm" name="SelectedPermission" value="@sub2.Id" />
+                                                                <span>@sub2.Title</span>
+                                                            </div>
+                                                        </li>
+                                                    }
+
+                                                </ul>
+
+                                            </li>
+                                        }
+
+                                    </ul>
+
+                                </li>
+                            }
+
+                        </ul>
+
+                    </li>
+                }
+
+            </ul>
+
+            <button type="submit" id="subBtn" class="btn btn-primary mt-4">ثبت</button>
+
+        </div>
+    </div>
+
+</form>
+<style>
+    .permission-tree {
+        list-style: none;
+        padding-right: 15px;
+    }
+
+        .permission-tree ul {
+            list-style: none;
+            padding-right: 20px;
+            display: none;
+        }
+
+    .node {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 4px 0;
+    }
+
+    .toggle {
+        cursor: pointer;
+        font-size: 12px;
+    }
+</style>
+
+@section Scripts
+{
+    <script>
+        $(document).ready(function () {
+
+            // باز و بسته کردن درخت
+            $(document).on("click", ".toggle", function () {
+                $(this).closest("li").children("ul").toggle();
+            });
+
+            // انتخاب child ها وقتی parent زده شد
+            $(document).on("change", ".perm", function () {
+                let checked = $(this).prop("checked");
+
+                $(this)
+                    .closest("li")
+                    .find("input.perm")
+                    .prop("checked", checked);
+            });
+
+            // انتخاب همه
+            $("#selectAll").change(function () {
+                $("input.perm").prop("checked", $(this).prop("checked"));
+            });
+
+        });
+
+        $("#subBtn").on("click", function(e){
+            const data = []
+
+            $("input[name='SelectedPermission']").each((index, item) => {
+                const element = $(item)
+                if (element.is(":checked"))
+                    data.push(element.val())
+            })
+
+            $("#PermissionIdsJson").val(JSON.stringify(data))
+        })
+    </script>
+}

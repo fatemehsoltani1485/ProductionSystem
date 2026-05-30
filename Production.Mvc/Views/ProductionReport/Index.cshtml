@@ -1,0 +1,200 @@
+﻿@using ProductionDomain.Entities
+@model List<ProductionDomain.DTOs.ProductionReport.ProductReportDto>
+
+@{
+    ViewData["Title"] = "گزارش تولید";
+    var products = ViewBag.Products as List<Product> ?? new List<Product>();
+    var orders = ViewBag.Orders as List<Order> ?? new List<Order>();
+    var parameters = ViewBag.Parameters as List<Parameter> ?? new List<Parameter>();
+    var parameterValues = ViewBag.ParameterValues as List<ParameterValue> ?? new List<ParameterValue>();
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">گزارش تولید</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <label>کالا</label>
+                    <select id="ProductId" class="form-control">
+                        <option value="">انتخاب کنید</option>
+                        @foreach (var p in products)
+                        {
+                            <option value="@p.Id">@p.Title</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>سفارش</label>
+                    <select id="OrderId" class="form-control">
+                        <option value="">انتخاب کنید</option>
+                        @foreach (var o in orders)
+                        {
+                            <option value="@o.Id">@o.Title</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>پارامتر</label>
+                    <select id="ParameterId" class="form-control">
+                        <option value="">انتخاب کنید</option>
+                        @foreach (var item in parameters)
+                        {
+                            <option value="@item.Id">@item.Title</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label>مقدار</label>
+                    <select id="ParameterValueIds" class="form-control" >
+                        <option value="">انتخاب کنید</option>
+                        @foreach (var val in parameterValues)
+                        {
+                            <option value="@val.Id">@val.Value</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <label>از تاریخ</label>
+                    <input type="date" id="FromDate" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label>تا تاریخ</label>
+                    <input type="date" id="ToDate" class="form-control" />
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button id="btnFilter" class="btn btn-primary ms-4">فیلتر</button>
+                    <button id="btnClear" class="btn btn-secondary ms-4">پاک کردن فیلتر</button>
+                    <button id="btnExport" class="btn btn-success ms-4">خروجی اکسل <i class="fa fa-file-excel"></i></button>
+                    <button type="button" class="btn btn-dark ms-4" onclick="printReport()">
+                        خروجی چاپ
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-striped table-rtl">
+        <thead>
+            <tr>
+                <th>ردیف</th>
+                <th>کالا</th>
+                <th>سفارش</th>
+                <th>پارامتر</th>
+                <th>مقدار</th>
+                <th>تاریخ</th>
+            </tr>
+        </thead>
+        <tbody id="tableData">
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            // ۱. به محض لود شدن صفحه، چک کن اگر قبلاً چیزی ذخیره شده، نمایش بده
+            var savedTable = localStorage.getItem("myProductionReport");
+            if (savedTable) {
+                $("#tableData").html(savedTable);
+                updateRowNumbers(); // شماره ردیف‌ها رو دوباره مرتب کن
+            }
+
+            $("#btnFilter").click(function () {
+                let dto = {
+                    ProductId: $("#ProductId").val() || null,
+                    OrderId: $("#OrderId").val() || null,
+                    ParameterId: $("#ParameterId").val() || null,
+                    ParameterValueIds: $("#ParameterValueIds").val() || [],
+                    FromDate: $("#FromDate").val() || null,
+                    ToDate: $("#ToDate").val() || null
+                };
+
+                if (!dto.ProductId && !dto.OrderId && !dto.ParameterId && dto.ParameterValueIds.length === 0 && !dto.FromDate && !dto.ToDate) {
+                    alert("حداقل یک فیلتر انتخاب کنید");
+                    return;
+                }
+
+                $.ajax({
+                    url: "/ProductionReport/Filter",
+                    type: "POST",
+                    data: dto,
+                    success: function (result) {
+                        let rows = $(result);
+                        rows.each(function () {
+                            let id = $(this).attr("data-id");
+                            // جلوگیری از تکراری شدن
+                            if ($("#tableData tr[data-id='" + id + "']").length === 0) {
+                                $("#tableData").append(this);
+                            }
+                        });
+
+                        updateRowNumbers();
+
+                        // ۲. اینجا جدول رو ذخیره کن که اگه رفتی بیرون و اومدی بمونه
+                        localStorage.setItem("myProductionReport", $("#tableData").html());
+                    },
+                    error: function () { alert("خطا در ارتباط با سرور"); }
+                });
+            });
+
+            // دکمه پاک کردن فیلترها و جدول
+            $("#btnClear").click(function () {
+                $("#ProductId").val("");
+                $("#OrderId").val("");
+                $("#ParameterId").val("");
+                $("#ParameterValueIds").val([]);
+                $("#FromDate").val("");
+                $("#ToDate").val("");
+
+             
+            });
+        });
+
+        function updateRowNumbers() {
+            $("#tableData tr").each(function (index) {
+                $(this).find(".rowIndex").text(index + 1);
+            });
+
+        }
+         $("#btnExport").click(function () {
+            var table = document.getElementById("tableData");
+
+            var wb = XLSX.utils.book_new();
+
+            var ws = XLSX.utils.table_to_sheet(table);
+
+            // 👇 مهم‌ترین خط برای RTL واقعی در اکسل
+            ws["!dir"] = "rtl";
+
+            XLSX.utils.book_append_sheet(wb, ws, "گزارش تولید");
+
+            XLSX.writeFile(wb, "ProductionReport.xlsx");
+        });
+                        function printReport() {
+
+            let dto = {
+                ProductId: $("#ProductId").val() || null,
+                OrderId: $("#OrderId").val() || null,
+                ParameterId: $("#ParameterId").val() || null,
+                FromDate: $("#FromDate").val() || null,
+                ToDate: $("#ToDate").val() || null
+            };
+
+            let query = $.param(dto);
+
+            window.open('/ProductionReport/Print?' + query, '_blank');
+        
+        }
+
+    </script>
+}
+

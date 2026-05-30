@@ -1,0 +1,342 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ProductionDomain.DTOs.ProductDto.ProductDto
+
+<div class="card mb-5 mb-xl-10">
+
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title fw-bold fs-3">
+            ویرایش کالا
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="EditProduct" method="post" id="productForm">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">عنوان کالا</label>
+                    <input asp-for="Title" class="form-control form-control-solid" />
+                </div>
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">کد کالا</label>
+                    <input asp-for="Code" class="form-control form-control-solid" />
+                </div>
+
+                <div class="col-md-4 mb-7">
+                    <label class="form-label fw-semibold">واحد</label>
+
+                    <select asp-for="UnitId" class="form-select form-select-solid">
+                        @foreach (var u in Model.Units)
+                        {
+                            <option value="@u.Id">@u.Title</option>
+                        }
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="separator separator-dashed my-8"></div>
+
+            <h5 class="fw-bold mb-5">ویژگی های کالا</h5>
+
+            <div class="row align-items-end mb-7">
+
+                <div class="col-md-4">
+
+                    <label class="form-label fw-semibold">پارامتر</label>
+
+                    <select id="paramDrop"
+                            class="form-select form-select-solid"
+                            onchange="loadValues(this.value)">
+
+                        <option value="">انتخاب پارامتر</option>
+
+                        @foreach (var p in Model.Parameters)
+                        {
+                            <option value="@p.Id">@p.Title</option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label class="form-label fw-semibold">مقدار</label>
+
+                    <select id="valuesDrop" class="form-select form-select-solid">
+                        <option value="">انتخاب مقدار</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="button"
+                            class="btn btn-light-primary w-100"
+                            onclick="addRow()">
+
+                        <i class="ki-outline ki-plus fs-2"></i>
+                        افزودن
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table align-middle gs-0 gy-4">
+
+                    <thead>
+                        <tr class="fw-bold text-muted bg-light">
+
+                            <th class="ps-4 min-w-50px">#</th>
+                            <th class="min-w-150px">پارامتر</th>
+                            <th class="min-w-150px">مقدار</th>
+                            <th class="min-w-150px text-end">عملیات</th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody id="paramTableBody">
+
+                        @if (Model.ProductParameters != null)
+                        {
+                            var i = 0;
+
+                            foreach (var item in Model.ProductParameters)
+                            {
+
+                                <tr>
+
+                                    <td class="ps-4 row-number">@(i + 1)</td>
+
+                                    <td>
+
+                                        @item.ParameterTitle
+
+                                        <input type="hidden"
+                                               class="param-id-input"
+                                               name="ProductParameters[@i].ParameterId"
+                                               value="@item.ParameterId" />
+
+                                    </td>
+
+                                    <td>
+
+                                        @item.ValueText
+
+                                        <input type="hidden"
+                                               class="value-id-input"
+                                               name="ProductParameters[@i].ValueId"
+                                               value="@item.ValueId" />
+
+                                    </td>
+
+                                    <td class="text-end">
+
+                                        <button type="button"
+                                                class="btn btn-icon btn-bg-light btn-active-color-warning btn-sm me-1"
+                                                onclick="editRow(this,'@item.ParameterId','@item.ValueId')">
+
+                                            <i class="ki-outline ki-pencil fs-2"></i>
+
+                                        </button>
+
+                                        <button type="button"
+                                                class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+                                                onclick="deleteRow(this)">
+
+                                            <i class="ki-outline ki-trash fs-2"></i>
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                i++;
+
+                            }
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 mt-10">
+
+                <button class="btn btn-warning">
+                    ذخیره تغییرات
+                </button>
+
+                <a asp-action="IndexProduct" class="btn btn-light">
+                    بازگشت
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+
+    function loadValues(parameterId){
+
+    if(!parameterId) return;
+
+    fetch('/Product/GetValues?parameterId='+parameterId)
+    .then(res=>res.json())
+    .then(data=>{
+
+    let ddl=document.getElementById("valuesDrop");
+
+    ddl.innerHTML='<option value="">انتخاب مقدار</option>';
+
+    data.forEach(x=>{
+    ddl.innerHTML+=`<option value="${x.id}">${x.value}</option>`;
+    });
+
+    });
+
+    }
+
+
+
+    function addRow(){
+
+    const paramSelect=document.getElementById("paramDrop");
+    const valueSelect=document.getElementById("valuesDrop");
+
+    const paramId=paramSelect.value;
+    const paramText=paramSelect.options[paramSelect.selectedIndex].text;
+
+    const valueId=valueSelect.value;
+    const valueText=valueSelect.options[valueSelect.selectedIndex].text;
+
+    if(!paramId || !valueId) return;
+
+    const tbody=document.getElementById("paramTableBody");
+
+    const row=document.createElement("tr");
+
+    row.innerHTML=`
+
+    <td class="ps-4 row-number"></td>
+
+    <td>
+    ${paramText}
+    <input type="hidden" class="param-id-input" value="${paramId}">
+    </td>
+
+    <td>
+    ${valueText}
+    <input type="hidden" class="value-id-input" value="${valueId}">
+    </td>
+
+    <td class="text-end">
+
+    <button type="button"
+    class="btn btn-icon btn-bg-light btn-active-color-warning btn-sm me-1"
+    onclick="editRow(this,'${paramId}','${valueId}')">
+
+    <i class="ki-outline ki-pencil fs-2"></i>
+
+    </button>
+
+    <button type="button"
+    class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm"
+    onclick="deleteRow(this)">
+
+    <i class="ki-outline ki-trash fs-2"></i>
+
+    </button>
+
+    </td>
+    `;
+
+    tbody.appendChild(row);
+
+    reIndexTable();
+
+    paramSelect.selectedIndex=0;
+    valueSelect.innerHTML='<option value="">انتخاب مقدار</option>';
+
+    }
+
+
+
+    function deleteRow(btn){
+
+    btn.closest("tr").remove();
+    reIndexTable();
+
+    }
+
+
+
+    function editRow(btn,pId,vId){
+
+    document.getElementById("paramDrop").value=pId;
+
+    loadValues(pId);
+
+    setTimeout(()=>{
+    document.getElementById("valuesDrop").value=vId;
+    },300);
+
+    btn.closest("tr").remove();
+
+    reIndexTable();
+
+    }
+
+
+
+    function reIndexTable(){
+
+    const rows=document.querySelectorAll("#paramTableBody tr");
+
+    rows.forEach((row,index)=>{
+
+    row.querySelector(".row-number").innerText=index+1;
+
+    row.querySelector(".param-id-input").name=
+    `ProductParameters[${index}].ParameterId`;
+
+    row.querySelector(".value-id-input").name=
+    `ProductParameters[${index}].ValueId`;
+
+    });
+
+    }
+
+</script>

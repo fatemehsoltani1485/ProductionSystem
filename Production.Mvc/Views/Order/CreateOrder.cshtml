@@ -1,0 +1,189 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ProductionDomain.DTOs.OrderDto.OrderDto
+
+<div class="card mb-5 mb-xl-10">
+
+    <div class="card-header border-0 pt-5">
+        <h3 class="card-title fw-bold fs-3">
+            ثبت سفارش جدید
+        </h3>
+    </div>
+
+    <div class="card-body">
+
+        <form asp-action="CreateOrder" method="post">
+
+            @Html.AntiForgeryToken()
+
+          
+
+            <div class="row">
+
+                <!-- عنوان سفارش -->
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        عنوان سفارش
+                    </label>
+
+                    <input asp-for="Title"
+                           class="form-control form-control-solid" />
+
+                    <span asp-validation-for="Title"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- کد سفارش -->
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        کد سفارش
+                    </label>
+
+                    <input asp-for="Code"
+                           class="form-control form-control-solid" />
+
+                    <span asp-validation-for="Code"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- مشتری -->
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        مشتری
+                    </label>
+
+                    <select asp-for="CustomerId"
+                            class="form-select form-select-solid">
+
+                        <option value="">
+                            انتخاب مشتری
+                        </option>
+
+                        @if (Model.Customers != null)
+                        {
+                            @foreach (var c in Model.Customers)
+                            {
+                                <option value="@c.Id">
+                                    @c.Title
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="CustomerId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <!-- کالا -->
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        کالا
+                    </label>
+
+                    <select asp-for="ProductId"
+                            class="form-select form-select-solid">
+
+                        <option value="">
+                            انتخاب کالا
+                        </option>
+
+                        @if (Model.Products != null)
+                        {
+                            @foreach (var p in Model.Products)
+                            {
+                                <option value="@p.Id">
+                                    @p.Title
+                                </option>
+                            }
+                        }
+
+                    </select>
+
+                    <span asp-validation-for="ProductId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- تاریخ تحویل -->
+                <div class="col-md-4 mb-7">
+
+                    <label class="form-label fw-semibold">
+                        تاریخ تحویل
+                    </label>
+
+                    <input asp-for="DeliveryDateShamsi"
+                           id="deliveryDateInput"
+                           type="text"
+                           class="form-control form-control-solid"
+                           placeholder="1404/05/10" />
+
+                    <span asp-validation-for="DeliveryDateShamsi"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-3 mt-10">
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    ثبت سفارش
+
+                </button>
+
+                <a asp-action="IndexOrder"
+                   class="btn btn-light">
+
+                    بازگشت
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+    @section Scripts{
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        $(document).ready(function () {
+
+            $("#deliveryDateInput").persianDatepicker({
+
+                format: 'YYYY/MM/DD',
+
+                autoClose: true
+
+            });
+
+        });
+
+    </script>
+
+    }
+

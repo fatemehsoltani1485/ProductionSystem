@@ -1,0 +1,183 @@
+﻿@using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ProductionApplication.Interface
+@using ProductionApplication.Security
+@using ProductionApplication.Services
+@using ProductionDomain.Enums
+@using ProductionDomain.Utilities
+@model List<ProductionDomain.DTOs.ParameterValueDto.ParameterValueDto>
+@inject IPermissionService PermissionService
+
+<div class="card mb-5 mb-xl-8">
+
+    <div class="card-header border-0 pt-5">
+
+        <h3 class="card-title fw-bold fs-3">
+            مقادیر پارامتر
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- افزودن مقدار -->
+        <form asp-action="Create" method="post" class="mb-5">
+
+            <input type="hidden" name="ParameterId" value="@ViewBag.ParameterId" />
+
+            <div class="d-flex gap-3">
+
+                <input name="Value"
+                       class="form-control form-control-solid w-250px"
+                       placeholder="مقدار جدید..." />
+                       
+                @if (PermissionService.CheckPermission(RoleChecker.ParameterValuesCreate.ToValue(), User.GetUserId()))
+                {
+                    <button type="submit" class="btn btn-primary">
+                        افزودن
+                    </button>
+                }
+               
+
+            </div>
+
+        </form>
+
+
+        <div class="table-responsive">
+
+            <table class="table align-middle gs-0 gy-4">
+
+                <thead>
+                    <tr class="fw-bold text-muted bg-light">
+                        <th class="ps-4 min-w-200px">مقدار</th>
+                        <th class="min-w-150px text-end">عملیات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td class="ps-4">
+
+                                <span id="text_@item.Id">
+                                    @item.Value
+                                </span>
+
+                                <input type="text"
+                                       id="input_@item.Id"
+                                       value="@item.Value"
+                                       class="form-control form-control-solid d-none w-200px" />
+
+                            </td>
+
+                            <td class="text-end">
+
+                                <!-- ویرایش -->
+                                @if (PermissionService.CheckPermission(RoleChecker.ParameterValuesEdit.ToValue(), User.GetUserId()))
+                                {
+                                    <button class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1"
+                                            onclick="editValue(@item.Id)">
+                                        <i class="ki-outline ki-pencil fs-2"></i>
+                                    </button>
+                                }
+                               
+
+                                <!-- ذخیره -->
+                                <button class="btn btn-icon btn-bg-light btn-active-color-success btn-sm me-1 d-none"
+                                        id="saveBtn_@item.Id"
+                                        onclick="saveValue(@item.Id)">
+                                    <i class="ki-outline ki-check fs-2"></i>
+                                </button>
+
+                                <!-- حذف -->
+                                @if (PermissionService.CheckPermission(RoleChecker.ParameterValuesDelete.ToValue(), User.GetUserId()))
+                                {
+                                    <button type="button"
+                                            onclick="deleteValue(@item.Id)"
+                                            class="btn btn-icon btn-bg-light btn-active-color-danger btn-sm">
+
+                                        <i class="ki-outline ki-trash fs-2"></i>
+
+                                    </button>
+                                }
+                              
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        function editValue(id){
+
+            document.getElementById("text_"+id).classList.add("d-none");
+            document.getElementById("input_"+id).classList.remove("d-none");
+
+            document.getElementById("saveBtn_"+id).classList.remove("d-none");
+
+        }
+
+
+               function saveValue(id){
+
+            let value = document.getElementById("input_"+id).value;
+
+            fetch('/ParameterValue/Edit',{
+                method:'POST',
+                headers:{
+                    'Content-Type':'application/x-www-form-urlencoded'
+                },
+                body:'id='+id+'&value='+value+'&parameterId=@ViewBag.ParameterId'
+            })
+            .then(()=>location.reload());
+
+        }
+
+
+        function deleteValue(id){
+
+            Swal.fire({
+                title:"مطمئنی؟",
+                text:"این مقدار حذف می‌شود!",
+                icon:"warning",
+                showCancelButton:true,
+                confirmButtonText:"بله حذف کن",
+                cancelButtonText:"لغو"
+            }).then((result)=>{
+
+                if(result.isConfirmed){
+
+                    fetch('/ParameterValue/Delete',{
+                        method:'POST',
+                        headers:{
+                            'Content-Type':'application/x-www-form-urlencoded'
+                        },
+                        body:'id='+id+'&parameterId=@ViewBag.ParameterId'
+                    }).then(()=>location.reload());
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+}

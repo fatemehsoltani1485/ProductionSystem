@@ -1,0 +1,28 @@
+﻿@model IEnumerable<ProductionDomain.Entities.Role>
+
+<table class="table table-bordered table-striped">
+    <thead>
+    <tr>
+        <th>شناسه</th>
+        <th>عنوان نقش</th>
+    </tr>
+    </thead>
+    <tbody>
+    @if (Model.Any())
+    {
+        foreach (var role in Model)
+        {
+            <tr>
+                <td>@role.Id</td>
+                <td>@role.Title</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="2" class="text-center">نقشی ثبت نشده</td>
+        </tr>
+    }
+    </tbody>
+</table>
